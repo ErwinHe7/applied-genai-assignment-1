@@ -1,0 +1,9 @@
+{
+  "repository_url": "https://github.com/ErwinHe7/applied-genai-assignment-1",
+  "validation": [
+    "Docker image built successfully and the Compose container reported healthy on September 27, 2026.",
+    "15 integration tests passed using the real spaCy model, including complete-vector comparisons for apple, banana, and cat.",
+    "9 live HTTP checks passed against the Docker deployment, including the 300-value embedding response, input validation, and API documentation.",
+    "All six probability calculations were reproduced and independently checked. The PDF was rendered and visually reviewed."
+  ]
+}
