@@ -6,12 +6,17 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Download both the dependencies and the pretrained model at build time.
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# CPU wheels keep inference portable without requiring an NVIDIA runtime.
+COPY requirements-torch.txt requirements.txt ./
+RUN pip install --no-cache-dir -r requirements-torch.txt \
+    && pip install --no-cache-dir -r requirements.txt \
+    && pip check
 
 RUN groupadd --system appuser && useradd --system --gid appuser appuser
 COPY --chown=appuser:appuser app ./app
+# Training happens separately. The server loads this bundled checkpoint at startup.
+COPY --chown=appuser:appuser models/cifar10_cnn.pt ./models/cifar10_cnn.pt
+COPY --chown=appuser:appuser models/training_metrics.json ./models/training_metrics.json
 USER appuser
 
 EXPOSE 8000

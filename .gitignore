@@ -13,3 +13,4 @@ tmp/
 output/*.zip
 .DS_Store
 Thumbs.db
+data/

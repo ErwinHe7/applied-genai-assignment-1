@@ -1,0 +1,97 @@
+{
+  "dataset": "CIFAR-10 official test set",
+  "selection": "fixed first ten indices, selected without consulting predictions",
+  "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "examples": [
+    {
+      "file": "cifar10_test_0.png",
+      "official_test_index": 0,
+      "true_class": "cat",
+      "true_class_index": 3,
+      "predicted_class": "cat",
+      "predicted_class_index": 3,
+      "confidence": 0.9957894682884216
+    },
+    {
+      "file": "cifar10_test_1.png",
+      "official_test_index": 1,
+      "true_class": "ship",
+      "true_class_index": 8,
+      "predicted_class": "ship",
+      "predicted_class_index": 8,
+      "confidence": 0.970346987247467
+    },
+    {
+      "file": "cifar10_test_2.png",
+      "official_test_index": 2,
+      "true_class": "ship",
+      "true_class_index": 8,
+      "predicted_class": "ship",
+      "predicted_class_index": 8,
+      "confidence": 0.5570865869522095
+    },
+    {
+      "file": "cifar10_test_3.png",
+      "official_test_index": 3,
+      "true_class": "airplane",
+      "true_class_index": 0,
+      "predicted_class": "airplane",
+      "predicted_class_index": 0,
+      "confidence": 0.9991335272789001
+    },
+    {
+      "file": "cifar10_test_4.png",
+      "official_test_index": 4,
+      "true_class": "frog",
+      "true_class_index": 6,
+      "predicted_class": "deer",
+      "predicted_class_index": 4,
+      "confidence": 0.9492863416671753
+    },
+    {
+      "file": "cifar10_test_5.png",
+      "official_test_index": 5,
+      "true_class": "frog",
+      "true_class_index": 6,
+      "predicted_class": "frog",
+      "predicted_class_index": 6,
+      "confidence": 0.9998606443405151
+    },
+    {
+      "file": "cifar10_test_6.png",
+      "official_test_index": 6,
+      "true_class": "automobile",
+      "true_class_index": 1,
+      "predicted_class": "automobile",
+      "predicted_class_index": 1,
+      "confidence": 0.9999544620513916
+    },
+    {
+      "file": "cifar10_test_7.png",
+      "official_test_index": 7,
+      "true_class": "frog",
+      "true_class_index": 6,
+      "predicted_class": "frog",
+      "predicted_class_index": 6,
+      "confidence": 0.9972021579742432
+    },
+    {
+      "file": "cifar10_test_8.png",
+      "official_test_index": 8,
+      "true_class": "cat",
+      "true_class_index": 3,
+      "predicted_class": "cat",
+      "predicted_class_index": 3,
+      "confidence": 0.9995949864387512
+    },
+    {
+      "file": "cifar10_test_9.png",
+      "official_test_index": 9,
+      "true_class": "automobile",
+      "true_class_index": 1,
+      "predicted_class": "automobile",
+      "predicted_class_index": 1,
+      "confidence": 0.9308915138244629
+    }
+  ]
+}

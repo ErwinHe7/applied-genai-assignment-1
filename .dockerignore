@@ -1,6 +1,10 @@
 *
 !requirements.txt
+!requirements-torch.txt
 !app/
 !app/**
+!models/
+!models/cifar10_cnn.pt
+!models/training_metrics.json
 app/**/__pycache__/
 app/**/*.pyc

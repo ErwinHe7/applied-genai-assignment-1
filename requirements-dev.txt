@@ -1,3 +1,4 @@
 -r requirements.txt
+# Install requirements-torch.txt first; its CPU wheel index is intentionally separate.
 pytest==8.3.5
 httpx==0.28.1

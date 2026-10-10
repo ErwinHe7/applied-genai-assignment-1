@@ -2,3 +2,5 @@ fastapi==0.115.12
 uvicorn==0.34.2
 spacy==3.8.7
 en-core-web-md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl
+Pillow==11.1.0
+python-multipart==0.0.20

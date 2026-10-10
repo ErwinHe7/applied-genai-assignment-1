@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-10-10 23:35:05 UTC",
+  "environment": "Windows Docker Desktop 4.37.1 / Docker client 27.4.0",
+  "docker_build_verified_locally": false,
+  "reason": "The Docker Desktop Linux engine did not become available after hidden startup and a bounded Docker CLI start attempt.",
+  "observed_errors": [
+    "Docker Desktop Linux engine named pipe unavailable",
+    "vpnkit bridge handshake failed",
+    "WSL bootstrap network path unavailable",
+    "Docker CLI start: context deadline exceeded"
+  ],
+  "workflow": ".github/workflows/assignment2.yml",
+  "workflow_purpose": "Build and verify the bundled CPU inference image in a fresh Ubuntu GitHub Actions runner.",
+  "notes": "This file records a local environment limitation, not a successful Docker build. No Docker data reset was performed. The initially stopped Docker WSL distro started for diagnostics was terminated afterward; other WSL distros were not changed."
+}

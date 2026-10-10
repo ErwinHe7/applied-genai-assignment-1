@@ -1,0 +1,13 @@
+......................................                                   [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\spacy\cli\_util.py:23
+  C:\Users\Hj\Desktop\Leo Roar\output\applied-genai-assignment-2\.venv\Lib\site-packages\spacy\cli\_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+    from click.parser import split_arg_string
+
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\Hj\Desktop\Leo Roar\output\applied-genai-assignment-2\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\Hj\Desktop\Leo Roar\output\applied-genai-assignment-2\evidence\assignment2_tests.xml -
+38 passed, 2 warnings in 45.19s
