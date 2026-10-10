@@ -1,0 +1,11 @@
+Q1(a) P(A and B) = 0.12
+Q1(b) P(A or B) = 0.58
+Q2 Not independent: P(A|B)=0.7 != P(A)=0.5
+   P(A and B)=0.28 != P(A)P(B)=0.2
+Q3 P(B)=0.38; P(A|B)=15/19 = 0.789473684211
+Q4 P(+)=0.117; P(D|+)=19/117 = 0.162393162393 (16.239316%)
+Q5(a) E[X]=90; (b) E[X^2]=8125; Var(X)=25
+Q5(c) Sample sum=720; mean=90, equal to E[X]
+Q6(a) Contributions: 0.528771238, 0.521089678, 0.464385619, 0.332192809
+Q6(a) H(X)=1.846439344671 bits; (b) uniform H(X)=2 bits
+All probability calculations verified.

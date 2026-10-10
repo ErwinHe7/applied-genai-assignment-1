@@ -104,9 +104,7 @@ def build():
       "requires internet to install pinned packages and the existing spaCy model.")
     p("docker compose up --build -d<br/>"
       "curl http://localhost:8000/health<br/>"
-      "curl -X POST http://localhost:8000/classify<br/>"
-      "  -F &quot;file=@examples/cifar10_test_0.png&quot;<br/>"
-      "(join the last two lines into one command)", "code")
+      "curl -X POST http://localhost:8000/classify -F &quot;file=@examples/cifar10_test_0.png&quot;", "code")
     p("In PowerShell use curl.exe in place of curl. Interactive documentation: "
       '<link href="http://localhost:8000/docs" color="#164667">http://localhost:8000/docs</link>. '
       "Stop the deployment with <font name='Courier'>docker compose down</font>.", "small")
@@ -128,13 +126,13 @@ def build():
     p("Verification and reproducibility", "h")
     for item in verification["checks"]:
         p(escape(item), "small")
+    if isinstance(verification.get("docker_ci"), dict):
+        p(f'<link href="{verification["docker_ci"]["html_url"]}" color="#164667">'
+          'View the successful GitHub Actions Docker verification</link>.', "small")
     p("The archive contains source code, tests, trained weights, complete training history, "
       "per-class test accuracy, a confusion matrix, fixed example images, theory solutions, "
       "and deployment evidence. See README.md and VALIDATION.md for commands and limitations.", "small")
-    p("python scripts/train_cnn.py --epochs 20 --batch-size 128 --workers 0<br/>"
-      "python scripts/evaluate_cnn.py<br/>"
-      "python -m pytest -q<br/>"
-      "python theory/verify.py", "code")
+    p("README.md provides the exact training, evaluation, API test, and theory-verification commands.", "small")
 
     story.append(PageBreak())
     p("Part 3. Worked CNN calculations", "title")
@@ -199,11 +197,11 @@ def build():
     p("Architecture and six theory questions: the provided Assignment2.pdf. Official references "
       "consulted for implementation and theory:", "small")
     references = [
-        ("PyTorch Conv2d: output formula and same padding", "https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html"),
-        ("PyTorch MaxPool2d: output shape and floor rounding", "https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html"),
-        ("PyTorch Module.train and Module.eval", "https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.train"),
-        ("PyTorch autograd: evaluation mode and gradients", "https://docs.pytorch.org/docs/stable/notes/autograd.html#evaluation-mode-nn-module-eval"),
-        ("Torchvision CIFAR10 dataset", "https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.CIFAR10.html"),
+        ("PyTorch Conv2d: output formula and same padding", "https://docs.pytorch.org/docs/2.6/generated/torch.nn.Conv2d.html"),
+        ("PyTorch MaxPool2d: output shape and floor rounding", "https://docs.pytorch.org/docs/2.6/generated/torch.nn.MaxPool2d.html"),
+        ("PyTorch Module.train and Module.eval", "https://docs.pytorch.org/docs/2.6/generated/torch.nn.Module.html#torch.nn.Module.train"),
+        ("PyTorch autograd: evaluation mode and gradients", "https://docs.pytorch.org/docs/2.6/notes/autograd.html#evaluation-mode-nn-module-eval"),
+        ("Torchvision CIFAR10 dataset", "https://docs.pytorch.org/vision/0.21/generated/torchvision.datasets.CIFAR10.html"),
         ("CIFAR-10 dataset and class descriptions", "https://www.cs.toronto.edu/~kriz/cifar.html"),
         ("FastAPI: request files", "https://fastapi.tiangolo.com/tutorial/request-files/"),
     ]

@@ -1,0 +1,6 @@
+{
+  "uid": 999,
+  "torch_version": "2.6.0+cpu",
+  "cuda_build": null,
+  "device": "cpu"
+}

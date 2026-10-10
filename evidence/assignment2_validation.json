@@ -1,13 +1,34 @@
 {
   "assignment": 2,
   "verified_date": "2026-10-10",
-  "local_tests": {"passed": 38, "failed": 0, "skipped": 0, "seconds": 45.19},
+  "local_tests": {
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 45.19
+  },
   "cnn_checkpoint_sha256": "84917406361f34ae2dcc3ee6dd4fd41f0202f7c65cbd1c56a05a5976e213a6ec",
-  "docker_ci": "pending",
+  "docker_ci": {
+    "run_id": 38096098124,
+    "head_sha": "1db738c1c8beecd2bd2ca14cfbad778848c873d9",
+    "html_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/actions/runs/38096098124",
+    "conclusion": "success",
+    "tests_passed": 38,
+    "pytest_seconds": 4.88,
+    "cnn_http_checks": 15,
+    "embedding_http_checks": 9,
+    "runtime": {
+      "uid": 999,
+      "torch_version": "2.6.0+cpu",
+      "cuda_build": null,
+      "device": "cpu",
+      "container_health": "healthy"
+    }
+  },
   "checks": [
-    "20 complete CIFAR-10 training epochs; validation selected epoch 16 before evaluating the untouched 10,000-image test set.",
-    "38 local integration/model tests passed, including all 15 original embedding tests and independent-checkpoint inference comparisons.",
-    "All theory dimension/parameter assertions passed; installed application dependencies are compatible.",
-    "Linux Docker build, HTTP inference, and container test verification are pending in GitHub Actions."
+    "20 CIFAR-10 epochs; validation selected epoch 16 before the final 10,000-image test evaluation.",
+    "38 tests passed locally and inside the CPU Docker image, including all 15 original embedding tests.",
+    "Linux Docker build/startup/health passed; 15 CNN and 9 embedding HTTP checks passed; non-root CPU runtime and dependencies verified.",
+    "All CNN dimension and parameter assertions passed. Included source and checkpoint hashes match the tested CI manifest."
   ]
 }

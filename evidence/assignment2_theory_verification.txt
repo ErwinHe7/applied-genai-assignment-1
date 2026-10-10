@@ -1,0 +1,13 @@
+Question 1: 28 x 28 x 8
+Question 2: 32 x 32 x 8
+Question 3: 31 x 31
+Question 4: 8 x 8
+Question 5: 128 x 128
+Architecture spatial sizes: 64 -> 32 -> 32 -> 16
+Flattened features: 8192
+conv1 parameters: 448
+conv2 parameters: 4,640
+fc1 parameters: 819,300
+fc2 parameters: 1,010
+Total parameters: 825,398
+All arithmetic assertions passed. Question 6 is conceptual; see solutions.md.

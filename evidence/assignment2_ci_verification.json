@@ -1,0 +1,147 @@
+{
+  "retrieved_at_utc": "2026-10-10 23:48:09 UTC",
+  "run_id": 38096098124,
+  "head_sha": "1db738c1c8beecd2bd2ca14cfbad778848c873d9",
+  "html_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/actions/runs/38096098124",
+  "status": "completed",
+  "conclusion": "success",
+  "job_id": 114342193846,
+  "checks": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Prepare HTTP verifier",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Verify the calculation answers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Record the tested source and checkpoint",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Build the CPU inference image",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Start the API and wait for health",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Query the original and CNN endpoints over HTTP",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Test against the real models in a disposable container",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Verify dependencies, CPU runtime, and non-root user",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Capture deployment diagnostics",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Upload verification evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Stop the disposable API",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14
+    },
+    {
+      "name": "Post Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 27
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 28
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 29
+    }
+  ],
+  "tests_passed": 38,
+  "pytest_warnings": 2,
+  "pytest_seconds": 4.88,
+  "embedding_http_checks": 9,
+  "cnn_http_checks": 15,
+  "runtime": {
+    "uid": 999,
+    "torch_version": "2.6.0+cpu",
+    "cuda_build": null,
+    "device": "cpu",
+    "container_health": "healthy"
+  },
+  "checkpoint_sha256": "84917406361f34ae2dcc3ee6dd4fd41f0202f7c65cbd1c56a05a5976e213a6ec",
+  "artifact": {
+    "id": 11685402928,
+    "name": "assignment2-docker-verification",
+    "size_in_bytes": 23967,
+    "digest": "sha256:529778954c6b4ad85f010d93f6727732725cbc00851f51941bb4774582ce6367"
+  },
+  "evidence_files": [
+    "assignment2_docker_build.txt",
+    "assignment2_docker_tests.txt",
+    "assignment2_http_verification.json",
+    "assignment2_embedding_http_verification.json",
+    "assignment2_runtime.json",
+    "assignment2_container_state.json",
+    "assignment2_pip_check.txt",
+    "assignment2_requirements_resolved.txt",
+    "assignment2_tested_source.json",
+    "assignment2_theory_verification.txt",
+    "assignment1_theory_regression.txt",
+    "assignment2_ci_job.txt"
+  ],
+  "local_docker_limitation": "Windows Docker Desktop startup failed; the CPU Docker deployment passed in the fresh Ubuntu GitHub Actions runner."
+}

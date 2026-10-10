@@ -1,0 +1,30 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:40668 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40676 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40688 - "GET /embedding?word=apple HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40694 - "GET /embedding?word=++APPLE++ HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40704 - "GET /embedding HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:40706 - "GET /embedding?word=two%20words HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:40716 - "GET /embedding?word= HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:40722 - "GET /embedding?word=zzzxqvnonexistentwordqzxzz HTTP/1.1" 404 Not Found
+INFO:     172.17.0.1:40724 - "GET /docs HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40728 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40738 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40750 - "GET /cnn/model HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40766 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40768 - "POST /classify HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40770 - "POST /classify HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40782 - "POST /classify HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40794 - "POST /classify HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40800 - "POST /classify HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40806 - "POST /classify HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40822 - "POST /classify HTTP/1.1" 200 OK
+INFO:     172.17.0.1:40830 - "POST /classify HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:40840 - "POST /classify HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:40844 - "POST /classify HTTP/1.1" 415 Unsupported Media Type
+INFO:     172.17.0.1:40852 - "POST /classify HTTP/1.1" 413 Request Entity Too Large
+INFO:     172.17.0.1:40854 - "POST /classify HTTP/1.1" 413 Request Entity Too Large
+INFO:     127.0.0.1:36414 - "GET /health HTTP/1.1" 200 OK

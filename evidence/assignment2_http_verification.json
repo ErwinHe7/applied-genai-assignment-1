@@ -1,0 +1,704 @@
+{
+  "checked_at_utc": "2026-10-10T23:46:08.396139+00:00",
+  "base_url": "http://127.0.0.1:18002",
+  "checks_passed": 15,
+  "checkpoint_sha256": "84917406361f34ae2dcc3ee6dd4fd41f0202f7c65cbd1c56a05a5976e213a6ec",
+  "input_image": "examples/cifar10_test_0.png",
+  "input_image_sha256": "bc1876dae20d9c63afe538f3f5893a4e552ead5a06b677b09a0da1e6dbb83b13",
+  "prediction": {
+    "class_id": 3,
+    "class_name": "cat",
+    "confidence": 0.9957894682884216,
+    "probabilities": {
+      "airplane": 0.0030945204198360443,
+      "automobile": 3.557410366283875e-08,
+      "bird": 5.178756623536174e-08,
+      "cat": 0.9957894682884216,
+      "deer": 7.55957572096122e-08,
+      "dog": 1.2587565834110137e-05,
+      "frog": 2.2285952638867457e-07,
+      "horse": 2.1919968276051804e-05,
+      "ship": 0.0010803353507071733,
+      "truck": 7.329742288675334e-07
+    },
+    "model": "assignment2-cifar10-cnn"
+  },
+  "model_metadata": {
+    "model": "assignment2-cifar10-cnn",
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "input_shape": [
+      3,
+      64,
+      64
+    ],
+    "parameter_count": 825398,
+    "checkpoint_sha256": "84917406361f34ae2dcc3ee6dd4fd41f0202f7c65cbd1c56a05a5976e213a6ec",
+    "training": {
+      "schema_version": 1,
+      "architecture": "AssignmentCNN",
+      "parameter_count": 825398,
+      "class_names": [
+        "airplane",
+        "automobile",
+        "bird",
+        "cat",
+        "deer",
+        "dog",
+        "frog",
+        "horse",
+        "ship",
+        "truck"
+      ],
+      "preprocessing": {
+        "color_mode": "RGB",
+        "image_size": [
+          64,
+          64
+        ],
+        "resize_interpolation": "bilinear",
+        "antialias": true,
+        "tensor_scale": "uint8 / 255.0",
+        "normalization_mean": [
+          0.4914,
+          0.4822,
+          0.4465
+        ],
+        "normalization_std": [
+          0.247,
+          0.243,
+          0.261
+        ]
+      },
+      "dataset": "CIFAR-10",
+      "dataset_source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "split": {
+        "training": 45000,
+        "validation": 5000,
+        "test": 10000,
+        "seed": 42,
+        "training_indices_sha256": "0d487a059d661a531157cc68d8e806458ed65a6717f9bcc17c24c8c3cbd178a4",
+        "validation_indices_sha256": "444accb2e7d8003f454cc4260c99a21ddd96eaae68ee5b3bb7f5e7882c855e2e"
+      },
+      "training": {
+        "seed": 42,
+        "epochs_requested": 20,
+        "batch_size": 128,
+        "optimizer": "AdamW",
+        "initial_learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "scheduler": "CosineAnnealingLR",
+        "augmentation": "none",
+        "device": "cuda",
+        "threads": 4,
+        "loader_workers": 0,
+        "device_name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+        "deterministic_algorithms": true,
+        "torch_version": "2.6.0+cu124",
+        "torchvision_version": "0.21.0+cu124",
+        "pillow_version": "11.1.0",
+        "numpy_version": "2.5.2",
+        "started_at_utc": "2026-10-10T23:35:43.432501+00:00",
+        "epochs_completed": 20,
+        "duration_seconds": 424.94724479998695,
+        "finished_at_utc": "2026-10-10T23:42:48.372681+00:00"
+      },
+      "checkpoint_selection": "highest validation accuracy; lower loss breaks ties",
+      "checkpoint_format": "PyTorch state_dict; load with weights_only=True",
+      "checkpoint": "cifar10_cnn.pt",
+      "history": [
+        {
+          "epoch": 1,
+          "learning_rate": 0.001,
+          "training": {
+            "loss": 1.4291031012005275,
+            "accuracy": 0.4913777777777778,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.2256209156036377,
+            "correct": 2819,
+            "accuracy": 0.5638
+          },
+          "duration_seconds": 21.009060699958354
+        },
+        {
+          "epoch": 2,
+          "learning_rate": 0.0009938441702975688,
+          "training": {
+            "loss": 1.1180532142003377,
+            "accuracy": 0.6072666666666666,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.1128124654769898,
+            "correct": 3038,
+            "accuracy": 0.6076
+          },
+          "duration_seconds": 19.101864899974316
+        },
+        {
+          "epoch": 3,
+          "learning_rate": 0.0009755282581475768,
+          "training": {
+            "loss": 0.9685403722657098,
+            "accuracy": 0.6581777777777778,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.0510046058654785,
+            "correct": 3159,
+            "accuracy": 0.6318
+          },
+          "duration_seconds": 25.33157029998256
+        },
+        {
+          "epoch": 4,
+          "learning_rate": 0.0009455032620941839,
+          "training": {
+            "loss": 0.8496108932177225,
+            "accuracy": 0.7021777777777778,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 0.9969988236427307,
+            "correct": 3248,
+            "accuracy": 0.6496
+          },
+          "duration_seconds": 25.39900639996631
+        },
+        {
+          "epoch": 5,
+          "learning_rate": 0.0009045084971874737,
+          "training": {
+            "loss": 0.7369503641234504,
+            "accuracy": 0.7411111111111112,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 0.9972088075637817,
+            "correct": 3289,
+            "accuracy": 0.6578
+          },
+          "duration_seconds": 23.9277529999963
+        },
+        {
+          "epoch": 6,
+          "learning_rate": 0.0008535533905932737,
+          "training": {
+            "loss": 0.6379692956394619,
+            "accuracy": 0.7766888888888889,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.0131516043663025,
+            "correct": 3286,
+            "accuracy": 0.6572
+          },
+          "duration_seconds": 21.24452750000637
+        },
+        {
+          "epoch": 7,
+          "learning_rate": 0.0007938926261462366,
+          "training": {
+            "loss": 0.5302965262836881,
+            "accuracy": 0.8168444444444445,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.083599126434326,
+            "correct": 3280,
+            "accuracy": 0.656
+          },
+          "duration_seconds": 21.198760500003118
+        },
+        {
+          "epoch": 8,
+          "learning_rate": 0.0007269952498697733,
+          "training": {
+            "loss": 0.43861802039146425,
+            "accuracy": 0.8509777777777778,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.1025227510452271,
+            "correct": 3306,
+            "accuracy": 0.6612
+          },
+          "duration_seconds": 19.89268180000363
+        },
+        {
+          "epoch": 9,
+          "learning_rate": 0.0006545084971874737,
+          "training": {
+            "loss": 0.34285734537442525,
+            "accuracy": 0.8847555555555555,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.1943532159805297,
+            "correct": 3306,
+            "accuracy": 0.6612
+          },
+          "duration_seconds": 19.08093250001548
+        },
+        {
+          "epoch": 10,
+          "learning_rate": 0.0005782172325201155,
+          "training": {
+            "loss": 0.26021902945836384,
+            "accuracy": 0.9158888888888889,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.3255396667480468,
+            "correct": 3297,
+            "accuracy": 0.6594
+          },
+          "duration_seconds": 19.52348700002767
+        },
+        {
+          "epoch": 11,
+          "learning_rate": 0.0005,
+          "training": {
+            "loss": 0.19659478822549184,
+            "accuracy": 0.9412888888888888,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.3592524772644043,
+            "correct": 3305,
+            "accuracy": 0.661
+          },
+          "duration_seconds": 20.90256820002105
+        },
+        {
+          "epoch": 12,
+          "learning_rate": 0.0004217827674798847,
+          "training": {
+            "loss": 0.14140128202173444,
+            "accuracy": 0.9613333333333334,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.4923751514434815,
+            "correct": 3312,
+            "accuracy": 0.6624
+          },
+          "duration_seconds": 23.679995500016958
+        },
+        {
+          "epoch": 13,
+          "learning_rate": 0.00034549150281252633,
+          "training": {
+            "loss": 0.0973925351050165,
+            "accuracy": 0.9784,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.6098521810531616,
+            "correct": 3309,
+            "accuracy": 0.6618
+          },
+          "duration_seconds": 21.993538399983663
+        },
+        {
+          "epoch": 14,
+          "learning_rate": 0.00027300475013022663,
+          "training": {
+            "loss": 0.06977413369284735,
+            "accuracy": 0.9870888888888889,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.6979559608459474,
+            "correct": 3295,
+            "accuracy": 0.659
+          },
+          "duration_seconds": 21.17734030005522
+        },
+        {
+          "epoch": 15,
+          "learning_rate": 0.00020610737385376348,
+          "training": {
+            "loss": 0.05046497219469812,
+            "accuracy": 0.9930888888888889,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.787450982284546,
+            "correct": 3286,
+            "accuracy": 0.6572
+          },
+          "duration_seconds": 20.689306599961128
+        },
+        {
+          "epoch": 16,
+          "learning_rate": 0.00014644660940672625,
+          "training": {
+            "loss": 0.03813217868275113,
+            "accuracy": 0.9960666666666667,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.8567261766433716,
+            "correct": 3318,
+            "accuracy": 0.6636
+          },
+          "duration_seconds": 23.755895200010855
+        },
+        {
+          "epoch": 17,
+          "learning_rate": 9.549150281252631e-05,
+          "training": {
+            "loss": 0.030662388628058965,
+            "accuracy": 0.9971777777777778,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.9010112224578857,
+            "correct": 3291,
+            "accuracy": 0.6582
+          },
+          "duration_seconds": 18.65050509996945
+        },
+        {
+          "epoch": 18,
+          "learning_rate": 5.4496737905816096e-05,
+          "training": {
+            "loss": 0.026053753996226524,
+            "accuracy": 0.9982444444444445,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.928123858833313,
+            "correct": 3288,
+            "accuracy": 0.6576
+          },
+          "duration_seconds": 18.13557420001598
+        },
+        {
+          "epoch": 19,
+          "learning_rate": 2.447174185242323e-05,
+          "training": {
+            "loss": 0.023695078285535177,
+            "accuracy": 0.9986,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.9505839246749879,
+            "correct": 3295,
+            "accuracy": 0.659
+          },
+          "duration_seconds": 17.722799099981785
+        },
+        {
+          "epoch": 20,
+          "learning_rate": 6.15582970243117e-06,
+          "training": {
+            "loss": 0.02243500249650743,
+            "accuracy": 0.9987777777777778,
+            "samples": 45000
+          },
+          "validation": {
+            "samples": 5000,
+            "loss": 1.954321181678772,
+            "correct": 3301,
+            "accuracy": 0.6602
+          },
+          "duration_seconds": 18.54794680001214
+        }
+      ],
+      "validation": {
+        "samples": 5000,
+        "loss": 1.8567261766433716,
+        "correct": 3318,
+        "accuracy": 0.6636,
+        "selected_epoch": 16
+      },
+      "test": {
+        "samples": 10000,
+        "loss": 1.8680319509506225,
+        "correct": 6576,
+        "accuracy": 0.6576,
+        "confusion_matrix": [
+          [
+            719,
+            20,
+            45,
+            23,
+            23,
+            8,
+            13,
+            20,
+            87,
+            42
+          ],
+          [
+            32,
+            754,
+            13,
+            15,
+            5,
+            7,
+            8,
+            3,
+            43,
+            120
+          ],
+          [
+            80,
+            5,
+            502,
+            86,
+            99,
+            80,
+            62,
+            57,
+            17,
+            12
+          ],
+          [
+            22,
+            16,
+            65,
+            474,
+            80,
+            200,
+            69,
+            44,
+            10,
+            20
+          ],
+          [
+            37,
+            5,
+            86,
+            87,
+            589,
+            46,
+            58,
+            70,
+            12,
+            10
+          ],
+          [
+            14,
+            6,
+            54,
+            189,
+            55,
+            569,
+            37,
+            58,
+            10,
+            8
+          ],
+          [
+            16,
+            13,
+            37,
+            72,
+            61,
+            33,
+            742,
+            8,
+            11,
+            7
+          ],
+          [
+            24,
+            5,
+            24,
+            52,
+            75,
+            84,
+            11,
+            705,
+            2,
+            18
+          ],
+          [
+            78,
+            38,
+            13,
+            14,
+            6,
+            14,
+            7,
+            5,
+            794,
+            31
+          ],
+          [
+            50,
+            103,
+            8,
+            22,
+            5,
+            14,
+            10,
+            28,
+            32,
+            728
+          ]
+        ],
+        "per_class_accuracy": {
+          "airplane": 0.719,
+          "automobile": 0.754,
+          "bird": 0.502,
+          "cat": 0.474,
+          "deer": 0.589,
+          "dog": 0.569,
+          "frog": 0.742,
+          "horse": 0.705,
+          "ship": 0.794,
+          "truck": 0.728
+        },
+        "evaluation_count": 1
+      },
+      "checkpoint_sha256": "84917406361f34ae2dcc3ee6dd4fd41f0202f7c65cbd1c56a05a5976e213a6ec"
+    }
+  },
+  "health": {
+    "status": "ok",
+    "model": "en_core_web_md",
+    "dimensions": 300
+  },
+  "checks": [
+    {
+      "description": "/health",
+      "method": "GET",
+      "path": "/health",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "/cnn/model",
+      "method": "GET",
+      "path": "/cnn/model",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "/openapi.json",
+      "method": "GET",
+      "path": "/openapi.json",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "Real CIFAR-10 test image",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "Repeated image is deterministic",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "RGB JPEG image preprocessing",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "RGBA PNG image preprocessing",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "L PNG image preprocessing",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "RGB BMP image preprocessing",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "RGB WEBP image preprocessing",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "Missing image is rejected",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 422,
+      "actual_status": 422
+    },
+    {
+      "description": "Corrupt image is rejected",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 422,
+      "actual_status": 422
+    },
+    {
+      "description": "Unsupported GIF is rejected",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 415,
+      "actual_status": 415
+    },
+    {
+      "description": "Upload larger than 5 MiB is rejected",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 413,
+      "actual_status": 413
+    },
+    {
+      "description": "Image larger than 4 million pixels is rejected",
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 413,
+      "actual_status": 413
+    }
+  ]
+}

@@ -7,6 +7,8 @@
     "20 full CIFAR-10 training epochs; validation-selected checkpoint achieved 65.76% held-out test accuracy.",
     "38 actual-model tests passed locally, including the original embedding regression suite and CNN inference checks.",
     "All CNN arithmetic answers and 825,398-parameter architecture were independently verified.",
-    "Linux Docker verification pending in GitHub Actions; final report follows actual CI completion."
-  ]
+    "Fresh Ubuntu CPU Docker build, healthy API startup, 38 container tests, 15 CNN HTTP checks, and 9 embedding HTTP checks passed in GitHub Actions."
+  ],
+  "tested_source_commit": "1db738c1c8beecd2bd2ca14cfbad778848c873d9",
+  "docker_ci_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/actions/runs/38096098124"
 }

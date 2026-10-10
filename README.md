@@ -85,7 +85,7 @@ A seeded split assigns **45,000 training** and **5,000 validation** images from 
 
 `models/training_metrics.json` records every epoch, selected epoch, measured accuracies, split index hashes, versions, per-class accuracy, confusion matrix, and checkpoint hash. `models/cifar10_cnn.pt` contains only the selected model's state dictionary, loaded with `weights_only=True`. The first ten official test images are fixed examples; `examples/labels.json` records true labels and predictions. Selection is by index, without cherry-picking correct predictions.
 
-Measured results: selected epoch **16**, validation accuracy **66.36%** (3,318/5,000), and test accuracy **65.76%** (6,576/10,000). All **38 local tests passed**.
+Measured results: selected epoch **16**, validation accuracy **66.36%** (3,318/5,000), and test accuracy **65.76%** (6,576/10,000). All **38 tests passed locally and inside Docker**. The [successful Linux deployment check](https://github.com/ErwinHe7/applied-genai-assignment-1/actions/runs/38096098124) also passed **15 CNN HTTP checks and 9 embedding HTTP checks**.
 
 ## Local checks and reproducibility
 

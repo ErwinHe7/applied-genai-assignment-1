@@ -1,0 +1,84 @@
+Collecting en-core-web-md@ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl (from -r /source/requirements.txt (line 4))
+  Downloading https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl (33.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 33.5/33.5 MB 496.0 MB/s eta 0:00:00
+Requirement already satisfied: fastapi==0.115.12 in /usr/local/lib/python3.11/site-packages (from -r /source/requirements.txt (line 1)) (0.115.12)
+Requirement already satisfied: uvicorn==0.34.2 in /usr/local/lib/python3.11/site-packages (from -r /source/requirements.txt (line 2)) (0.34.2)
+Requirement already satisfied: spacy==3.8.7 in /usr/local/lib/python3.11/site-packages (from -r /source/requirements.txt (line 3)) (3.8.7)
+Requirement already satisfied: Pillow==11.1.0 in /usr/local/lib/python3.11/site-packages (from -r /source/requirements.txt (line 5)) (11.1.0)
+Requirement already satisfied: python-multipart==0.0.20 in /usr/local/lib/python3.11/site-packages (from -r /source/requirements.txt (line 6)) (0.0.20)
+Collecting pytest==8.3.5 (from -r /source/requirements-dev.txt (line 3))
+  Downloading pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+Collecting httpx==0.28.1 (from -r /source/requirements-dev.txt (line 4))
+  Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Requirement already satisfied: starlette<0.47.0,>=0.40.0 in /usr/local/lib/python3.11/site-packages (from fastapi==0.115.12->-r /source/requirements.txt (line 1)) (0.46.2)
+Requirement already satisfied: pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 in /usr/local/lib/python3.11/site-packages (from fastapi==0.115.12->-r /source/requirements.txt (line 1)) (2.14.0)
+Requirement already satisfied: typing-extensions>=4.8.0 in /usr/local/lib/python3.11/site-packages (from fastapi==0.115.12->-r /source/requirements.txt (line 1)) (4.16.0)
+Requirement already satisfied: click>=7.0 in /usr/local/lib/python3.11/site-packages (from uvicorn==0.34.2->-r /source/requirements.txt (line 2)) (8.5.0)
+Requirement already satisfied: h11>=0.8 in /usr/local/lib/python3.11/site-packages (from uvicorn==0.34.2->-r /source/requirements.txt (line 2)) (0.16.0)
+Requirement already satisfied: spacy-legacy<3.1.0,>=3.0.11 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (3.0.12)
+Requirement already satisfied: spacy-loggers<2.0.0,>=1.0.0 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (1.0.5)
+Requirement already satisfied: murmurhash<1.1.0,>=0.28.0 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (1.0.15)
+Requirement already satisfied: cymem<2.1.0,>=2.0.2 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (2.0.13)
+Requirement already satisfied: preshed<3.1.0,>=3.0.2 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (3.0.13)
+Requirement already satisfied: thinc<8.4.0,>=8.3.4 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (8.3.11)
+Requirement already satisfied: wasabi<1.2.0,>=0.9.1 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (1.1.3)
+Requirement already satisfied: srsly<3.0.0,>=2.4.3 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (2.5.4)
+Requirement already satisfied: catalogue<2.1.0,>=2.0.6 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (2.0.10)
+Requirement already satisfied: weasel<0.5.0,>=0.1.0 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (0.4.3)
+Requirement already satisfied: typer<1.0.0,>=0.3.0 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (0.27.3)
+Requirement already satisfied: tqdm<5.0.0,>=4.38.0 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (4.70.1)
+Requirement already satisfied: numpy>=1.19.0 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (2.4.6)
+Requirement already satisfied: requests<3.0.0,>=2.13.0 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (2.34.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (3.1.6)
+Requirement already satisfied: setuptools in /tmp/test-venv/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (79.0.1)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (26.3)
+Requirement already satisfied: langcodes<4.0.0,>=3.2.0 in /usr/local/lib/python3.11/site-packages (from spacy==3.8.7->-r /source/requirements.txt (line 3)) (3.5.1)
+Collecting iniconfig (from pytest==8.3.5->-r /source/requirements-dev.txt (line 3))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.3.5->-r /source/requirements-dev.txt (line 3))
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: anyio in /usr/local/lib/python3.11/site-packages (from httpx==0.28.1->-r /source/requirements-dev.txt (line 4)) (4.15.1)
+Requirement already satisfied: certifi in /usr/local/lib/python3.11/site-packages (from httpx==0.28.1->-r /source/requirements-dev.txt (line 4)) (2026.7.22)
+Collecting httpcore==1.* (from httpx==0.28.1->-r /source/requirements-dev.txt (line 4))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Requirement already satisfied: idna in /usr/local/lib/python3.11/site-packages (from httpx==0.28.1->-r /source/requirements-dev.txt (line 4)) (3.20)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.11/site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r /source/requirements.txt (line 1)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.0 in /usr/local/lib/python3.11/site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r /source/requirements.txt (line 1)) (2.50.0)
+Requirement already satisfied: typing-inspection>=0.4.4 in /usr/local/lib/python3.11/site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r /source/requirements.txt (line 1)) (0.4.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.11/site-packages (from requests<3.0.0,>=2.13.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (3.5.2)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.11/site-packages (from requests<3.0.0,>=2.13.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (2.8.0)
+Requirement already satisfied: blis<1.4.0,>=1.3.0 in /usr/local/lib/python3.11/site-packages (from thinc<8.4.0,>=8.3.4->spacy==3.8.7->-r /source/requirements.txt (line 3)) (1.3.3)
+Requirement already satisfied: confection<1.1.0,>=0.0.1 in /usr/local/lib/python3.11/site-packages (from thinc<8.4.0,>=8.3.4->spacy==3.8.7->-r /source/requirements.txt (line 3)) (0.1.5)
+Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.11/site-packages (from typer<1.0.0,>=0.3.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (1.5.4)
+Requirement already satisfied: rich>=13.8.0 in /usr/local/lib/python3.11/site-packages (from typer<1.0.0,>=0.3.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (15.0.0)
+Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.11/site-packages (from typer<1.0.0,>=0.3.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (0.0.5)
+Requirement already satisfied: typer-slim<1.0.0,>=0.3.0 in /usr/local/lib/python3.11/site-packages (from weasel<0.5.0,>=0.1.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (0.24.0)
+Requirement already satisfied: cloudpathlib<1.0.0,>=0.7.0 in /usr/local/lib/python3.11/site-packages (from weasel<0.5.0,>=0.1.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (0.26.0)
+Requirement already satisfied: smart-open<8.0.0,>=5.2.1 in /usr/local/lib/python3.11/site-packages (from weasel<0.5.0,>=0.1.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (7.7.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.11/site-packages (from jinja2->spacy==3.8.7->-r /source/requirements.txt (line 3)) (3.0.3)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.11/site-packages (from rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/lib/python3.11/site-packages (from rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (2.21.0)
+Requirement already satisfied: wrapt in /usr/local/lib/python3.11/site-packages (from smart-open<8.0.0,>=5.2.1->weasel<0.5.0,>=0.1.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (2.5.0)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.11/site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy==3.8.7->-r /source/requirements.txt (line 3)) (0.1.2)
+Downloading pytest-8.3.5-py3-none-any.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.6/343.6 kB 64.8 MB/s eta 0:00:00
+Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 440.7 MB/s eta 0:00:00
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 440.8 MB/s eta 0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Installing collected packages: pluggy, iniconfig, httpcore, pytest, httpx
+Successfully installed httpcore-1.0.9 httpx-0.28.1 iniconfig-2.3.1 pluggy-1.6.0 pytest-8.3.5
+......................................                                   [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/spacy/cli/_util.py:23
+  /usr/local/lib/python3.11/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+    from click.parser import split_arg_string
+
+../usr/local/lib/python3.11/site-packages/starlette/testclient.py:37
+  /usr/local/lib/python3.11/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+38 passed, 2 warnings in 4.88s
