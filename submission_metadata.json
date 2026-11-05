@@ -1,14 +1,33 @@
 {
-  "assignment": 2,
-  "repository_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/tree/assignment-2-cnn",
-  "checkpoint_sha256": "84917406361f34ae2dcc3ee6dd4fd41f0202f7c65cbd1c56a05a5976e213a6ec",
-  "test_accuracy": 0.6576,
+  "assignment": 3,
+  "repository_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/tree/assignment-3-gan",
+  "checkpoint_sha256": "b1c4764d5908180f424bdab21a3b252786dbaa409ff933599e7eb0def705036c",
+  "selected_epoch": 18,
+  "fid_vs_test": 82.34702488423909,
+  "generated_class_counts": {
+    "0": 1711,
+    "1": 608,
+    "2": 235,
+    "3": 921,
+    "4": 558,
+    "5": 1137,
+    "6": 1306,
+    "7": 1571,
+    "8": 427,
+    "9": 1526
+  },
   "validation": [
-    "20 full CIFAR-10 training epochs; validation-selected checkpoint achieved 65.76% held-out test accuracy.",
-    "38 actual-model tests passed locally, including the original embedding regression suite and CNN inference checks.",
-    "All CNN arithmetic answers and 825,398-parameter architecture were independently verified.",
-    "Fresh Ubuntu CPU Docker build, healthy API startup, 38 container tests, 15 CNN HTTP checks, and 9 embedding HTTP checks passed in GitHub Actions."
+    "Local pytest suite with the real models (Assignment 1, 2, and 3 tests): 79 passed, 0 failed, 0 skipped",
+    "Fresh Ubuntu CPU Docker build, startup, and health: Passed in GitHub Actions",
+    "Full pytest suite inside the Docker image: 79 passed",
+    "GAN API over HTTP in the container: All 14 checks passed",
+    "CNN API over HTTP in the container: All 15 checks passed",
+    "Embedding API over HTTP in the container: All 9 checks passed",
+    "Theory answers checked with real PyTorch layers: Passed for Questions 1-7",
+    "Container dependency compatibility: pip check passed",
+    "Runtime: Non-root user; CPU-only Torch",
+    "MNIST files: MD5 checksums matched the values torchvision uses"
   ],
-  "tested_source_commit": "1db738c1c8beecd2bd2ca14cfbad778848c873d9",
-  "docker_ci_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/actions/runs/38096098124"
+  "tested_source_commit": "509ddb7cf07f03bc407d22c0eb88f86872551e74",
+  "docker_ci_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/actions/runs/41967892277"
 }
