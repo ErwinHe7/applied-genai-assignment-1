@@ -1,23 +1,29 @@
-"""Serve pretrained word vectors and a trained CIFAR-10 assignment CNN."""
+"""Serve word vectors, a CIFAR-10 CNN, and a GAN that generates MNIST digits."""
 
+import base64
 from contextlib import asynccontextmanager
 from io import BytesIO
+import secrets
 from typing import Annotated
 import warnings
 
 import spacy
 import torch
-from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, Request, Response, UploadFile
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel
 
 from app.classifier import ImageClassifier
+from app.gan import MODEL_ID as GAN_MODEL_ID, DigitGAN
+from helper_lib.generator import digit_grid
 
 MODEL_NAME = "en_core_web_md"
 MAX_WORD_LENGTH = 64
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_IMAGE_PIXELS = 4_000_000
 SUPPORTED_IMAGE_FORMATS = {"PNG", "JPEG", "WEBP", "BMP"}
+MAX_GAN_SAMPLES = 64
+MAX_GAN_SEED = 2**32 - 1
 
 
 @asynccontextmanager
@@ -34,17 +40,22 @@ async def lifespan(app: FastAPI):
         ) from exc
     torch.set_num_threads(4)
     app.state.classifier = ImageClassifier()
+    app.state.gan = DigitGAN()
     try:
         yield
     finally:
         del app.state.nlp
         del app.state.classifier
+        del app.state.gan
 
 
 app = FastAPI(
     title="Applied Generative AI API",
-    description="Pretrained word embeddings and CIFAR-10 image classification with the assignment CNN.",
-    version="2.0.0",
+    description=(
+        "Pretrained word embeddings, CIFAR-10 image classification with the assignment CNN, "
+        "and handwritten digit generation with the assignment GAN."
+    ),
+    version="3.0.0",
     lifespan=lifespan,
 )
 
@@ -65,6 +76,33 @@ class ClassificationResponse(BaseModel):
     model: str
 
 
+class GeneratedDigitsResponse(BaseModel):
+    model: str
+    seed: int
+    num_samples: int
+    image_shape: list[int]
+    grid_png_base64: str
+    digits_png_base64: list[str]
+
+
+NumSamples = Annotated[int, Query(ge=1, le=MAX_GAN_SAMPLES, description="How many digits to generate.")]
+Seed = Annotated[
+    int | None,
+    Query(ge=0, le=MAX_GAN_SEED, description="Optional. The same seed reproduces the same digits."),
+]
+
+
+def resolve_seed(seed: int | None) -> int:
+    """Pick a random seed when none is given, so every response can be reproduced."""
+    return secrets.randbelow(MAX_GAN_SEED + 1) if seed is None else seed
+
+
+def to_png(image: Image.Image) -> bytes:
+    buffer = BytesIO()
+    image.save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
 @app.get("/")
 def index():
     return {
@@ -73,6 +111,9 @@ def index():
         "example": "/embedding?word=apple",
         "image_classifier": "/classify",
         "cnn_metadata": "/cnn/model",
+        "digit_generator": "/gan/generate?num_samples=16&seed=42",
+        "digit_generator_json": "/gan/generate/json?num_samples=4&seed=42",
+        "gan_metadata": "/gan/model",
     }
 
 
@@ -150,3 +191,49 @@ def classify(
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         raise HTTPException(status_code=422, detail="The upload is not a valid, decodable image.") from exc
     return request.app.state.classifier.predict(rgb_image)
+
+
+@app.get("/gan/model")
+def gan_model(request: Request):
+    """Describe the bundled GAN checkpoint, training run, and evaluation."""
+    return request.app.state.gan.describe()
+
+
+@app.get(
+    "/gan/generate",
+    response_class=Response,
+    responses={200: {"content": {"image/png": {}}, "description": "PNG grid of generated digits."}},
+)
+def gan_generate(
+    request: Request,
+    num_samples: NumSamples = 16,
+    seed: Seed = None,
+    scale: Annotated[int, Query(ge=1, le=8, description="Enlarge each pixel this many times.")] = 4,
+):
+    """Generate MNIST-style digits from random noise and return them as a PNG grid."""
+    seed = resolve_seed(seed)
+    images = request.app.state.gan.generate(num_samples, seed)
+    return Response(
+        content=to_png(digit_grid(images, scale=scale)),
+        media_type="image/png",
+        headers={"X-GAN-Seed": str(seed)},
+    )
+
+
+@app.get("/gan/generate/json", response_model=GeneratedDigitsResponse)
+def gan_generate_json(request: Request, num_samples: NumSamples = 4, seed: Seed = None):
+    """Generate digits and return base64 PNGs: one grid plus each 28 x 28 digit."""
+    seed = resolve_seed(seed)
+    images = request.app.state.gan.generate(num_samples, seed)
+    encode = lambda image: base64.b64encode(to_png(image)).decode("ascii")
+    return GeneratedDigitsResponse(
+        model=GAN_MODEL_ID,
+        seed=seed,
+        num_samples=num_samples,
+        image_shape=list(images.shape[1:]),
+        grid_png_base64=encode(digit_grid(images, scale=4)),
+        digits_png_base64=[
+            encode(Image.fromarray(image[0].mul(255).round().byte().numpy(), mode="L"))
+            for image in images
+        ],
+    )

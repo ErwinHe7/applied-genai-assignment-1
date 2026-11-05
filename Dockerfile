@@ -14,9 +14,12 @@ RUN pip install --no-cache-dir -r requirements-torch.txt \
 
 RUN groupadd --system appuser && useradd --system --gid appuser appuser
 COPY --chown=appuser:appuser app ./app
-# Training happens separately. The server loads this bundled checkpoint at startup.
+COPY --chown=appuser:appuser helper_lib ./helper_lib
+# Training happens separately. The server loads these bundled checkpoints at startup.
 COPY --chown=appuser:appuser models/cifar10_cnn.pt ./models/cifar10_cnn.pt
 COPY --chown=appuser:appuser models/training_metrics.json ./models/training_metrics.json
+COPY --chown=appuser:appuser models/mnist_gan.pt ./models/mnist_gan.pt
+COPY --chown=appuser:appuser models/gan_training_metrics.json ./models/gan_training_metrics.json
 USER appuser
 
 EXPOSE 8000

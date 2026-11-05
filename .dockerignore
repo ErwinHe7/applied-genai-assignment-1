@@ -3,8 +3,14 @@
 !requirements-torch.txt
 !app/
 !app/**
+!helper_lib/
+!helper_lib/**
 !models/
 !models/cifar10_cnn.pt
 !models/training_metrics.json
+!models/mnist_gan.pt
+!models/gan_training_metrics.json
 app/**/__pycache__/
 app/**/*.pyc
+helper_lib/**/__pycache__/
+helper_lib/**/*.pyc

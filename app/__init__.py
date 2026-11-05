@@ -1,1 +1,1 @@
-"""Word embedding API for Assignment 1."""
+"""Applied Generative AI course API."""

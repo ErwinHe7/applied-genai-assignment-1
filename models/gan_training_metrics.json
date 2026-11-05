@@ -1,0 +1,79 @@
+{
+  "checkpoint_sha256": "7c9200ba5a0c5354f1ae7fefa93b196fd6d2ba8995fe10b0c44eec03dd2c8835",
+  "selected_epoch": 2,
+  "selection_rule": "lowest FID against 10,000 training images among saved snapshots",
+  "config": {
+    "epochs": 2,
+    "batch_size": 128,
+    "learning_rate": 0.0002,
+    "betas": [
+      0.5,
+      0.999
+    ],
+    "note": "intermediate"
+  },
+  "snapshot_scores": [
+    {
+      "epoch": 1,
+      "fid_vs_train": 216.88020566435148
+    },
+    {
+      "epoch": 2,
+      "fid_vs_train": 160.18011019238816
+    },
+    {
+      "epoch": 10,
+      "fid_vs_train": 160.18011019238816
+    }
+  ],
+  "evaluation": {
+    "generated_samples": 10000,
+    "classifier_test_accuracy": 0.9857000112533569,
+    "fid_vs_test": 160.47945393147347,
+    "fid_real_train_vs_real_test": 1.5315957778343545,
+    "predicted_class_counts": {
+      "0": 1538,
+      "1": 192,
+      "2": 354,
+      "3": 1631,
+      "4": 551,
+      "5": 1110,
+      "6": 307,
+      "7": 2046,
+      "8": 457,
+      "9": 1814
+    },
+    "real_test_class_counts": {
+      "0": 980,
+      "1": 1135,
+      "2": 1032,
+      "3": 1010,
+      "4": 982,
+      "5": 892,
+      "6": 958,
+      "7": 1028,
+      "8": 974,
+      "9": 1009
+    },
+    "mean_classifier_confidence": 0.8218732476234436,
+    "share_confidence_above_0_9": 0.49799999594688416
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "d_loss": 0.5528633893332165,
+      "g_loss": 2.2626210170823873,
+      "d_real": 0.8049834987912805,
+      "d_fake": 0.18792356834561577,
+      "elapsed_seconds": 86.5
+    },
+    {
+      "epoch": 2,
+      "d_loss": 0.5413906233560326,
+      "g_loss": 1.8545477352718003,
+      "d_real": 0.7871573445761305,
+      "d_fake": 0.20902187531638858,
+      "elapsed_seconds": 180.6
+    }
+  ]
+}
