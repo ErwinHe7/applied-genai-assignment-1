@@ -1,0 +1,91 @@
+{
+  "checked_at_utc": "2026-11-05T04:27:05.992117+00:00",
+  "base_url": "http://127.0.0.1:18030",
+  "passed": 14,
+  "checks": [
+    {
+      "description": "PNG grid of 16 digits",
+      "path": "/gan/generate?num_samples=16&seed=42",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "Same seed repeats the same PNG",
+      "path": "/gan/generate?num_samples=16&seed=42",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "Different seed changes the PNG",
+      "path": "/gan/generate?num_samples=16&seed=43",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "Default request reports its random seed",
+      "path": "/gan/generate",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "JSON response with three digits",
+      "path": "/gan/generate/json?num_samples=3&seed=42",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "Model metadata",
+      "path": "/gan/model",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "Rejects zero samples",
+      "path": "/gan/generate?num_samples=0",
+      "expected_status": 422,
+      "actual_status": 422
+    },
+    {
+      "description": "Rejects too many samples",
+      "path": "/gan/generate?num_samples=65",
+      "expected_status": 422,
+      "actual_status": 422
+    },
+    {
+      "description": "Rejects a negative seed",
+      "path": "/gan/generate?seed=-1",
+      "expected_status": 422,
+      "actual_status": 422
+    },
+    {
+      "description": "Rejects an oversized scale",
+      "path": "/gan/generate?scale=9",
+      "expected_status": 422,
+      "actual_status": 422
+    },
+    {
+      "description": "Rejects a non-numeric seed",
+      "path": "/gan/generate/json?seed=abc",
+      "expected_status": 422,
+      "actual_status": 422
+    },
+    {
+      "description": "Original health endpoint",
+      "path": "/health",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "OpenAPI schema",
+      "path": "/openapi.json",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "description": "Interactive documentation",
+      "path": "/docs",
+      "expected_status": 200,
+      "actual_status": 200
+    }
+  ]
+}

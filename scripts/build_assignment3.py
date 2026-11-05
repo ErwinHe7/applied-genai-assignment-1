@@ -157,9 +157,11 @@ def build(document_date):
       f"Epoch {selected} had the lowest Fréchet distance to real training digits among the saved "
       f"snapshots, so the API uses that checkpoint. On 10,000 generated digits, the distance to the "
       f"MNIST test set was {evaluation['fid_vs_test']:.1f}, against {evaluation['fid_real_train_vs_real_test']:.1f} "
-      f"between real training and test digits. All ten digit classes appeared, from "
-      f"{min(counts.values()):,} to {max(counts.values()):,} images each, so the model did not collapse "
-      f"to a few digits. The classifier's mean confidence was {evaluation['mean_classifier_confidence']:.1%}.")
+      f"between real training and test digits, so generated digits remain measurably different from real ones. "
+      f"All ten digit classes appeared, but unevenly: {min(counts.values()):,} images for the rarest digit "
+      f"({min(counts, key=counts.get)}) and {max(counts.values()):,} for the most common ({max(counts, key=counts.get)}), "
+      f"against about 1,000 each in real MNIST. The classifier's mean confidence was "
+      f"{evaluation['mean_classifier_confidence']:.1%}.")
     story.append(KeepTogether([
         Image(str(ROOT / "examples/gan_samples_seed42.png"), width=205, height=205),
         Paragraph(f"Generated digits from the deployed checkpoint (seed 42).", styles["caption"]),

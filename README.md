@@ -1,23 +1,34 @@
-# Assignment 2: CNN classifier, FastAPI, and worked theory
+# Assignment 3: GAN digit generator, FastAPI, and theory
 
 APANPS5560 - Applied Generative AI
 
-This branch extends the Assignment 1 API with an actual CIFAR-10 classifier trained using the exact CNN in Assignment2.pdf. Trained weights are included, so inference runs immediately after building the container. The existing word embedding endpoint remains available.
+This branch extends the Assignment 2 API with a GAN that generates handwritten digits. The GAN uses the exact architecture in Assignment3.pdf and was trained on MNIST. Trained weights are included, so generation works as soon as the container starts. The word embedding and CIFAR-10 endpoints still work.
 
-[Source code: assignment-2-cnn branch](https://github.com/ErwinHe7/applied-genai-assignment-1/tree/assignment-2-cnn).
+[Source code: assignment-3-gan branch](https://github.com/ErwinHe7/applied-genai-assignment-1/tree/assignment-3-gan).
 
 ## Run with Docker
 
-Extract `Assignment2_Submission.zip`, open a terminal in its `assignment2` folder, and start Docker Engine or Docker Desktop:
+Extract `Assignment3_Submission.zip` and open a terminal in its `assignment3` folder, or clone the branch:
+
+```sh
+git clone --branch assignment-3-gan https://github.com/ErwinHe7/applied-genai-assignment-1.git
+cd applied-genai-assignment-1
+```
+
+Start Docker Engine or Docker Desktop, then run:
 
 ```sh
 docker compose up --build -d
 docker compose ps
 curl http://localhost:8000/health
-curl -X POST http://localhost:8000/classify -F "file=@examples/cifar10_test_0.png"
+curl "http://localhost:8000/gan/generate?num_samples=16&seed=42" --output digits.png
+curl "http://localhost:8000/gan/generate/json?num_samples=4&seed=42"
+curl http://localhost:8000/gan/model
 ```
 
-In PowerShell use `curl.exe`. Open [Swagger documentation](http://localhost:8000/docs) to upload an image interactively. The first build needs internet for pinned packages and the existing spaCy model. Startup and inference need no downloads, retraining, GPU, or CIFAR-10 data files. Both models are bundled in the image, which runs as a non-root user.
+In PowerShell use `curl.exe`. You can also open <http://localhost:8000/gan/generate?num_samples=16&seed=42> in a browser to see the digits, or use the [Swagger documentation](http://localhost:8000/docs).
+
+The first build needs internet for pinned packages and the spaCy model. Startup and generation need no downloads, retraining, GPU, or MNIST files. All models are bundled in the image, which runs as a non-root user.
 
 Stop with `docker compose down`. If port 8000 is occupied, set `API_PORT=8001` before running Compose (`$env:API_PORT='8001'` in PowerShell), and use port 8001 in URLs.
 
@@ -25,71 +36,94 @@ Stop with `docker compose down`. If port 8000 is occupied, set `API_PORT=8001` b
 
 | Request | Response |
 | --- | --- |
-| `POST /classify` | Multipart field `file`; returns predicted class and scores |
-| `GET /cnn/model` | Input shape, class order, parameter count, checkpoint SHA256, and training/validation/test metadata |
-| `GET /embedding?word=apple` | Previous API: full 300-dimensional spaCy word embedding |
-| `GET /health` | Readiness after both models load; keeps the previous response contract |
+| `GET /gan/generate` | PNG grid of generated digits |
+| `GET /gan/generate/json` | JSON with the seed, a base64 grid PNG, and a base64 28 x 28 PNG for each digit |
+| `GET /gan/model` | Architecture sizes, checkpoint SHA256, training history, and evaluation |
+| `POST /classify` | Assignment 2: CIFAR-10 class of an uploaded image |
+| `GET /cnn/model` | Assignment 2: CNN metadata |
+| `GET /embedding?word=apple` | Assignment 1: 300-dimensional spaCy word embedding |
+| `GET /health` | Readiness after all models load |
 | `GET /docs` | Interactive OpenAPI documentation |
 
-Classification fields:
+Query parameters for the GAN endpoints:
 
-| Field | Meaning |
+| Parameter | Meaning |
 | --- | --- |
-| `class_id` | Integer from 0 through 9 |
-| `class_name` | CIFAR-10 class name |
-| `confidence` | Softmax probability of the selected class |
-| `probabilities` | Scores for all ten classes, summing to approximately 1 |
-| `model` | `assignment2-cifar10-cnn` |
+| `num_samples` | Digits to generate, from 1 to 64. The default is 16 for the PNG and 4 for JSON. |
+| `seed` | Optional integer from 0 to 4,294,967,295. The same seed repeats the same digits. |
+| `scale` | PNG only. Enlarges each pixel 1 to 8 times. The default is 4. |
 
-Class order: **airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck**. The classifier always selects one of these categories, and its confidence is a softmax score. It is intended for CIFAR-10 style images.
+Without a `seed`, the API picks one and reports it in the `X-GAN-Seed` header or the JSON `seed` field. Invalid values return HTTP **422**.
 
-PNG, JPEG, WebP, and BMP are accepted. The server decodes actual image content, applies EXIF orientation, converts grayscale/RGBA to RGB, and resizes to 64x64. Limits are **5 MiB** per file and **4 million decoded pixels**. Empty, corrupt, or missing uploads return **422**; unsupported formats return **415**; oversized images return **413**. Client filenames are never used as filesystem paths.
+## Architecture
 
-Python client example (install `requests` in the client environment):
+`helper_lib/model.py` matches the assignment specification. `N` is the batch size.
 
-```python
-import requests
-
-with open("examples/cifar10_test_0.png", "rb") as image:
-    response = requests.post(
-        "http://localhost:8000/classify",
-        files={"file": ("sample.png", image, "image/png")},
-        timeout=30,
-    )
-response.raise_for_status()
-print(response.json()["class_name"])
-```
-
-## Exact architecture
-
-`app/cnn.py` accepts `(N,3,64,64)` and returns `(N,10)` logits:
+Generator (765,761 parameters):
 
 | Layer | Output | Parameters |
 | --- | --- | ---: |
-| Conv2d(3,16,3,stride=1,padding=1), ReLU | `(N,16,64,64)` | 448 |
-| MaxPool2d(2,stride=2) | `(N,16,32,32)` | 0 |
-| Conv2d(16,32,3,stride=1,padding=1), ReLU | `(N,32,32,32)` | 4,640 |
-| MaxPool2d(2,stride=2) | `(N,32,16,16)` | 0 |
-| Flatten from dimension 1 | `(N,8192)` | 0 |
-| Linear(8192,100), ReLU | `(N,100)` | 819,300 |
-| Linear(100,10) | `(N,10)` | 1,010 |
-| **Total** | | **825,398** |
+| Input noise | `(N,100)` | 0 |
+| Linear to 7 x 7 x 128, reshape | `(N,128,7,7)` | 633,472 |
+| ConvTranspose2d(128,64,4,stride=2,padding=1) | `(N,64,14,14)` | 131,136 |
+| BatchNorm2d(64), ReLU | `(N,64,14,14)` | 128 |
+| ConvTranspose2d(64,1,4,stride=2,padding=1) | `(N,1,28,28)` | 1,025 |
+| Tanh | `(N,1,28,28)` | 0 |
 
-No extra dropout, batch normalization, or output activation changes the specified network. `CrossEntropyLoss` consumes raw logits during training. The API uses `model.eval()` and `torch.inference_mode()`, then softmax and argmax.
+Discriminator (138,817 parameters):
+
+| Layer | Output | Parameters |
+| --- | --- | ---: |
+| Input image | `(N,1,28,28)` | 0 |
+| Conv2d(1,64,4,stride=2,padding=1) | `(N,64,14,14)` | 1,088 |
+| LeakyReLU(0.2) | `(N,64,14,14)` | 0 |
+| Conv2d(64,128,4,stride=2,padding=1) | `(N,128,7,7)` | 131,200 |
+| BatchNorm2d(128), LeakyReLU(0.2) | `(N,128,7,7)` | 256 |
+| Flatten, Linear to one output | `(N,1)` | 6,273 |
+
+The final Linear layer outputs one logit, and `sigmoid(logit)` is the real/fake probability (`Discriminator.probability`). Training uses `BCEWithLogitsLoss`, which applies that sigmoid inside the loss for numerical stability.
+
+## Code layout
+
+The Module 6 class activity asks for GAN code in the helper library, so `helper_lib` follows that structure:
+
+| File | Contents |
+| --- | --- |
+| `helper_lib/data_loader.py` | `get_data_loader`: MNIST with pixels scaled to [-1, 1] |
+| `helper_lib/model.py` | `Generator`, `Discriminator`, `GAN`, `get_model("GAN")` |
+| `helper_lib/trainer.py` | `train_gan`: the adversarial training loop |
+| `helper_lib/generator.py` | `generate_samples`, plus the sampling and grid code the API uses |
+| `helper_lib/utils.py` | Saving, loading, and checkpoint hashing |
+| `app/gan.py` | Loads the checkpoint once and verifies its hash |
+| `app/main.py` | FastAPI routes |
 
 ## Training and evaluation
 
-CIFAR-10's native 32x32 images are resized to 64x64 using bilinear interpolation. Shared preprocessing in `app/preprocessing.py` converts to RGB, resizes, scales pixels to [0,1], and normalizes using mean `(0.4914,0.4822,0.4465)` and standard deviation `(0.2470,0.2430,0.2610)`.
+Training used the 60,000 MNIST training images for 20 epochs on CPU, with batch size 128, seed 5560, and Adam for each network (learning rate 0.0002, betas 0.5 and 0.999). Each step updates the discriminator once and then the generator once, using binary cross-entropy. Weights start from the DCGAN normal(0, 0.02) initialization. Training took 28 minutes.
 
-A seeded split assigns **45,000 training** and **5,000 validation** images from the official training partition. Training uses 20 epochs, batch size 128, AdamW (initial learning rate 0.001; weight decay 0.0001), cosine learning-rate decay, seed 42, and no data augmentation. The checkpoint with highest validation accuracy is selected; lower validation loss breaks ties. The **10,000 official test images** are evaluated after checkpoint selection and never used for gradients or model selection.
+The MNIST files were downloaded from a GitHub mirror because the training environment could not reach the usual host. Their MD5 checksums matched the values torchvision uses for official MNIST. `get_data_loader` downloads MNIST normally through torchvision.
 
-`models/training_metrics.json` records every epoch, selected epoch, measured accuracies, split index hashes, versions, per-class accuracy, confusion matrix, and checkpoint hash. `models/cifar10_cnn.pt` contains only the selected model's state dictionary, loaded with `weights_only=True`. The first ten official test images are fixed examples; `examples/labels.json` records true labels and predictions. Selection is by index, without cherry-picking correct predictions.
+A GAN has no accuracy score, so `scripts/evaluate_gan.py` trains a separate MNIST classifier (98.55% test accuracy) and uses its features to measure the output:
 
-Measured results: selected epoch **16**, validation accuracy **66.36%** (3,318/5,000), and test accuracy **65.76%** (6,576/10,000). All **38 tests passed locally and inside Docker**. The [successful Linux deployment check](https://github.com/ErwinHe7/applied-genai-assignment-1/actions/runs/38096098124) also passed **15 CNN HTTP checks and 9 embedding HTTP checks**.
+| Measure, on 10,000 generated digits | Result |
+| --- | --- |
+| Selected checkpoint (lowest Frechet distance to training digits among saved snapshots) | Epoch 18 |
+| Frechet distance to the MNIST test set | 82.3 |
+| Same distance between real training and real test digits, as a floor | 1.5 |
+| Generated digits per predicted class | All ten classes appear, unevenly: 235 (digit 2) to 1,711 (digit 0), against about 1,000 each in real MNIST |
+| Mean classifier confidence | 87.2% |
+| Share above 90% confidence | 62.7% |
+| D(x) and D(G(z)) at the selected epoch | 0.85 and 0.14 |
+
+These distances use this project's classifier features, not the Inception network, so they cannot be compared with FID scores published elsewhere. The digits are readable, but some are malformed, and the model favors some classes over others. Longer training or a conditional GAN could improve that balance.
+
+`models/gan_training_metrics.json` records the settings, every epoch's losses, snapshot scores, and evaluation. `models/mnist_gan.pt` holds both networks' weights and loads with `weights_only=True`.
+
+![Generated digits](examples/gan_samples_seed42.png)
 
 ## Local checks and reproducibility
 
-Use Python 3.11 or 3.12. Create and activate a virtual environment, then install CPU Torch separately so its wheel index does not affect FastAPI/spaCy dependency resolution:
+Use Python 3.11 or 3.12. Install CPU Torch separately so its wheel index does not affect FastAPI/spaCy dependency resolution:
 
 ```sh
 python -m venv .venv
@@ -98,48 +132,38 @@ python -m venv .venv
 python -m pip install -r requirements-torch.txt
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
-python theory/verify.py
+python theory/verify_assignment3.py
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Reproduce training (downloads CIFAR-10 into ignored `data/` and replaces `models/`):
+Reproduce training and checkpoint selection. MNIST downloads into the ignored `data/` folder, and evaluation replaces the GAN files in `models/`:
 
 ```sh
-python scripts/train_cnn.py --epochs 20 --batch-size 128 --workers 0 --threads 4
-```
-
-The script uses CUDA if available, otherwise CPU. Use `--output-dir` to preserve the included checkpoint. Deterministic algorithms and seeds improve reproducibility; exact floating-point results may vary by device/version. CPU training takes longer.
-
-Recompute test metrics without retraining:
-
-```sh
-python scripts/evaluate_cnn.py --device cpu --output evidence/recomputed_test_metrics.json
+python -m scripts.train_gan --epochs 20 --snapshot-every 2
+python -m scripts.evaluate_gan
 ```
 
 Check a running deployment:
 
 ```sh
-python scripts/verify_cnn_http.py --base-url http://localhost:8000
-python scripts/verify_http.py --base-url http://localhost:8000
+python scripts/verify_gan_http.py --base-url http://localhost:8000
 ```
 
-Tests cover exact layers/shapes/parameters, loss gradients, preprocessing, real-checkpoint inference compared with an independent forward pass, uploads, error handling, docs, and the previous embedding API. `VALIDATION.md` records completed checks. GitHub Actions builds and checks the Docker deployment on Linux.
+## Theory
 
-## Submission
+`theory/assignment3_solutions.md` has the worked answers to Questions 1-7, and `theory/verify_assignment3.py` checks them with real PyTorch layers. The same answers are in `output/pdf/Assignment3_Submission.pdf`.
 
-- `output/Assignment2_Submission.zip`: source, Docker setup, trained weights, examples, evidence, and PDF.
-- `output/pdf/Assignment2_Submission.pdf`: all six theory answers with derivations, architecture, measured results, and deployment instructions.
-- `theory/solutions.md`: editable worked calculations and precise `model.train()` explanation.
-- `theory/verify.py`: standard-library dimension and parameter arithmetic checks.
-- `scripts/build_assignment2.py`: rebuild PDF (install ReportLab separately).
-- `scripts/package_assignment2.py`: rebuild/check ZIP and checksum.
+## AI use
 
-Previous Assignment 1 materials remain for continuity; `README.assignment1.md` is their original guide. The new archive selects Assignment 2 files. CourseWorks upload remains a manual submission step.
+As the syllabus requires, this acknowledges generative AI use: this assignment was prepared with Claude (Anthropic; model Claude Opus 5.5), which wrote the code, ran the training and tests, and drafted the written answers.
+
+## Earlier assignments
+
+`README.assignment1.md`, `README.assignment2.md`, and their `VALIDATION` files describe the earlier work.
 
 ## References
 
-- Provided Assignment2.pdf: exact architecture and questions.
-- [CIFAR-10 and Alex Krizhevsky's 2009 report](https://www.cs.toronto.edu/~kriz/cifar.html).
-- [Torchvision CIFAR10](https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.CIFAR10.html).
-- [PyTorch Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html), [MaxPool2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html), and [evaluation mode versus gradients](https://docs.pytorch.org/docs/stable/notes/autograd.html#evaluation-mode-nn-module-eval).
-- [FastAPI uploads](https://fastapi.tiangolo.com/tutorial/request-files/) and [Docker](https://fastapi.tiangolo.com/deployment/docker/).
+- [PyTorch ConvTranspose2d](https://pytorch.org/docs/stable/generated/torch.nn.ConvTranspose2d.html)
+- [Goodfellow et al. (2014), Generative adversarial nets](https://arxiv.org/abs/1406.2661)
+- [Radford et al. (2016), DCGAN](https://arxiv.org/abs/1511.06434)
+- [FastAPI documentation](https://fastapi.tiangolo.com/)

@@ -1,0 +1,6 @@
+Q1 output size: 17
+Q2 stride 3 output size: 24
+Q3 formula matches PyTorch
+Q4 kernel 2, stride 2, padding 0 gives 32
+Q5 normalized: [-0.9045, 0.3015, 1.5076, -0.9045]
+Q6 and Q7 gradients: ReLU 0 for negatives, LeakyReLU 0.2 for negatives
