@@ -8,6 +8,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
@@ -45,6 +46,7 @@ def loss_chart(history, selected_epoch, path):
     axis.set_ylabel("Average loss", fontsize=9, color=INK)
     axis.set_ylim(bottom=0)
     axis.set_xlim(1, max(epochs))
+    axis.xaxis.set_major_locator(MaxNLocator(integer=True))  # Whole epochs only.
     axis.grid(axis="y", color="#e6e5e0", linewidth=0.7)
     axis.tick_params(colors=INK, labelsize=8, length=0)
     for side in ("top", "right", "left"):
@@ -217,6 +219,32 @@ def build(document_date):
     p("This matters in a GAN in particular. The generator learns only from gradients that pass back "
       "through the discriminator, so LeakyReLU in the discriminator gives the generator more useful "
       "gradient signal.")
+
+    p("AI use acknowledgment", "h")
+    p("As the syllabus requires, this acknowledges generative AI use. I prepared this assignment with "
+      "Claude (Anthropic; model Claude Opus 5.5). Claude wrote the code, ran the training and tests, and "
+      "drafted the written answers. Commits it helped with carry a co-author line. I am responsible "
+      "for the submitted work.")
+    p("References", "h")
+    for reference in [
+        "Foster, D. (2024). <i>Generative deep learning</i> (2nd ed.). O'Reilly Media.",
+        "Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., "
+        "&amp; Bengio, Y. (2014). Generative adversarial nets. <i>Advances in Neural Information Processing "
+        "Systems, 27</i>, 2672-2680.",
+        "Heusel, M., Ramsauer, H., Unterthiner, T., Nessler, B., &amp; Hochreiter, S. (2017). GANs trained by a "
+        "two time-scale update rule converge to a local Nash equilibrium. <i>Advances in Neural Information "
+        "Processing Systems, 30</i>.",
+        "Ioffe, S., &amp; Szegedy, C. (2015). Batch normalization: Accelerating deep network training by "
+        "reducing internal covariate shift. <i>Proceedings of the 32nd International Conference on Machine Learning</i>.",
+        "LeCun, Y., Bottou, L., Bengio, Y., &amp; Haffner, P. (1998). Gradient-based learning applied to document "
+        "recognition. <i>Proceedings of the IEEE, 86</i>(11), 2278-2324.",
+        "Maas, A. L., Hannun, A. Y., &amp; Ng, A. Y. (2013). Rectifier nonlinearities improve neural network "
+        "acoustic models. <i>ICML Workshop on Deep Learning for Audio, Speech and Language Processing</i>.",
+        "PyTorch. (n.d.). <i>ConvTranspose2d</i>. https://pytorch.org/docs/stable/generated/torch.nn.ConvTranspose2d.html",
+        "Radford, A., Metz, L., &amp; Chintala, S. (2016). Unsupervised representation learning with deep "
+        "convolutional generative adversarial networks. <i>International Conference on Learning Representations</i>.",
+    ]:
+        p(reference, "small")
 
     def footer(canvas, document):
         canvas.setFont("Text", 8.5)
