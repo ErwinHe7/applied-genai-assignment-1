@@ -20,6 +20,11 @@ COPY --chown=appuser:appuser models/cifar10_cnn.pt ./models/cifar10_cnn.pt
 COPY --chown=appuser:appuser models/training_metrics.json ./models/training_metrics.json
 COPY --chown=appuser:appuser models/mnist_gan.pt ./models/mnist_gan.pt
 COPY --chown=appuser:appuser models/gan_training_metrics.json ./models/gan_training_metrics.json
+COPY --chown=appuser:appuser models/cifar10_diffusion.pt ./models/cifar10_diffusion.pt
+COPY --chown=appuser:appuser models/diffusion_training_metrics.json ./models/diffusion_training_metrics.json
+COPY --chown=appuser:appuser models/cifar10_ebm.pt ./models/cifar10_ebm.pt
+COPY --chown=appuser:appuser models/ebm_training_metrics.json ./models/ebm_training_metrics.json
+COPY --chown=appuser:appuser models/ebm_chain_bank.pt ./models/ebm_chain_bank.pt
 USER appuser
 
 EXPOSE 8000

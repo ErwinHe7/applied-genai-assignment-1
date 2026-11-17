@@ -1,0 +1,140 @@
+name: Assignment 4 Docker verification
+
+on:
+  push:
+    branches: [assignment-4-diffusion-ebm]
+    paths:
+      - 'app/**'
+      - 'helper_lib/**'
+      - 'models/**'
+      - 'tests/**'
+      - 'requirements*.txt'
+      - 'Dockerfile'
+      - 'compose.yaml'
+      - '.dockerignore'
+      - 'examples/**'
+      - 'scripts/verify_http.py'
+      - 'scripts/verify_cnn_http.py'
+      - 'scripts/verify_gan_http.py'
+      - 'scripts/train_cnn.py'
+      - 'scripts/evaluate_cnn.py'
+      - 'scripts/train_gan.py'
+      - 'scripts/evaluate_gan.py'
+      - 'scripts/verify_diffusion_ebm_http.py'
+      - 'scripts/train_diffusion.py'
+      - 'scripts/train_ebm.py'
+      - 'scripts/evaluate_diffusion.py'
+      - 'scripts/evaluate_ebm.py'
+      - 'theory/**'
+      - 'probability/**'
+      - '.github/workflows/assignment4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assignment4-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare HTTP verifier
+        run: |
+          python -m pip install Pillow==11.1.0
+          mkdir -p evidence
+      - name: Verify the calculation answers
+        shell: bash
+        run: |
+          set -o pipefail
+          python probability/verify.py 2>&1 | tee evidence/assignment1_theory_regression.txt
+          python theory/verify.py 2>&1 | tee evidence/assignment2_theory_regression.txt
+      - name: Record the tested source and checkpoint
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          files = set()
+          for folder in ("app", "helper_lib", "models", "tests", "examples", "theory", "probability"):
+              files.update(path for path in Path(folder).rglob("*") if path.is_file() and "__pycache__" not in path.parts)
+          for pattern in ("requirements*.txt", "Dockerfile", "compose.yaml", ".dockerignore", "scripts/verify_http.py", "scripts/verify_cnn_http.py", "scripts/verify_gan_http.py", "scripts/train_cnn.py", "scripts/evaluate_cnn.py", "scripts/train_gan.py", "scripts/evaluate_gan.py", "scripts/verify_diffusion_ebm_http.py", "scripts/train_diffusion.py", "scripts/train_ebm.py", "scripts/evaluate_diffusion.py", "scripts/evaluate_ebm.py", ".github/workflows/assignment4.yml"):
+              files.update(Path(".").glob(pattern))
+          manifest = {
+              "tested_commit": os.environ["GITHUB_SHA"],
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "files_sha256": {path.as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(files)},
+          }
+          Path("evidence/assignment4_tested_source.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Build the CPU inference image
+        shell: bash
+        run: |
+          set -o pipefail
+          docker build --progress=plain -t assignment4-verification . 2>&1 | tee evidence/assignment4_docker_build.txt
+      - name: Start the API and wait for health
+        shell: bash
+        run: |
+          docker run -d --name assignment4-api -p 127.0.0.1:18004:8000 assignment4-verification
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:18004/health > /dev/null; then
+              exit 0
+            fi
+            if [ "$(docker inspect --format '{{.State.Running}}' assignment4-api)" != true ]; then
+              docker logs assignment4-api
+              exit 1
+            fi
+            sleep 2
+          done
+          docker logs assignment4-api
+          exit 1
+      - name: Query the embedding, CNN, GAN, diffusion, and energy-model endpoints over HTTP
+        run: |
+          python scripts/verify_http.py --base-url http://127.0.0.1:18004
+          python scripts/verify_cnn_http.py --base-url http://127.0.0.1:18004 --output evidence/assignment4_cnn_http_verification.json
+          python scripts/verify_gan_http.py --base-url http://127.0.0.1:18004 --output evidence/assignment4_gan_http_verification.json
+          python scripts/verify_diffusion_ebm_http.py --base-url http://127.0.0.1:18004
+      - name: Test against the real models in a disposable container
+        shell: bash
+        run: |
+          set -o pipefail
+          docker run --rm --user 0 --mount "type=bind,source=$PWD,target=/source,readonly" -e PYTHONPATH=/app -e PYTHONDONTWRITEBYTECODE=1 assignment4-verification sh -c '
+            python -m venv --system-site-packages /tmp/test-venv &&
+            /tmp/test-venv/bin/python -m pip install --no-cache-dir -r /source/requirements-dev.txt &&
+            /tmp/test-venv/bin/python -m pytest -q -p no:cacheprovider /source/tests
+          ' 2>&1 | tee evidence/assignment4_docker_tests.txt
+      - name: Verify the Assignment 3 and 4 theory answers with real PyTorch
+        shell: bash
+        run: |
+          set -o pipefail
+          docker run --rm --mount "type=bind,source=$PWD,target=/source,readonly" -e PYTHONDONTWRITEBYTECODE=1 assignment4-verification python /source/theory/verify_assignment3.py 2>&1 | tee evidence/assignment3_theory_regression.txt
+          docker run --rm --mount "type=bind,source=$PWD,target=/source,readonly" -e PYTHONDONTWRITEBYTECODE=1 assignment4-verification python /source/theory/verify_assignment4.py 2>&1 | tee evidence/assignment4_theory_verification.txt
+      - name: Verify dependencies, CPU runtime, and non-root user
+        shell: bash
+        run: |
+          set -o pipefail
+          docker exec assignment4-api python -m pip check 2>&1 | tee evidence/assignment4_pip_check.txt
+          test "$(docker exec assignment4-api id -u)" -ne 0
+          docker exec assignment4-api python -c 'import json, os, torch; assert os.getuid() != 0; assert torch.version.cuda is None; print(json.dumps({"uid": os.getuid(), "torch_version": torch.__version__, "cuda_build": torch.version.cuda, "device": "cpu"}, indent=2))' > evidence/assignment4_runtime.json
+          docker exec assignment4-api python -m pip freeze > evidence/assignment4_requirements_resolved.txt
+      - name: Capture deployment diagnostics
+        if: always()
+        run: |
+          docker logs assignment4-api > evidence/assignment4_container.txt 2>&1 || true
+          docker inspect assignment4-api --format '{{json .State}}' > evidence/assignment4_container_state.json || true
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: assignment4-docker-verification
+          path: evidence/
+      - name: Stop the disposable API
+        if: always()
+        run: docker rm -f assignment4-api || true

@@ -10,6 +10,11 @@
 !models/training_metrics.json
 !models/mnist_gan.pt
 !models/gan_training_metrics.json
+!models/cifar10_diffusion.pt
+!models/diffusion_training_metrics.json
+!models/cifar10_ebm.pt
+!models/ebm_training_metrics.json
+!models/ebm_chain_bank.pt
 app/**/__pycache__/
 app/**/*.pyc
 helper_lib/**/__pycache__/

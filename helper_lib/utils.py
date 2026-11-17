@@ -31,3 +31,28 @@ def load_gan(path, device="cpu"):
 def sha256_file(path):
     """Return a fingerprint of a file, used to confirm the checkpoint is unchanged."""
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def save_weights(model, path):
+    """Save only a model's weights (its state_dict), the safest format to load later."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(model.state_dict(), path)
+
+
+def load_diffusion(path, channels=(32, 64, 128, 128), device="cpu"):
+    """Rebuild the diffusion UNet with the trained size and load its (EMA) weights."""
+    from helper_lib.model import DiffusionModel  # Local import keeps load_gan's imports unchanged.
+
+    model = DiffusionModel(channels=tuple(channels))
+    model.load_state_dict(torch.load(path, map_location=device, weights_only=True))
+    return model.to(device).eval()
+
+
+def load_energy_model(path, width=32, device="cpu"):
+    """Rebuild the energy model and load its weights."""
+    from helper_lib.model import EnergyModel
+
+    model = EnergyModel(width=width)
+    model.load_state_dict(torch.load(path, map_location=device, weights_only=True))
+    return model.to(device).eval()
