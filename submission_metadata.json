@@ -1,33 +1,42 @@
 {
-  "assignment": 3,
-  "repository_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/tree/assignment-3-gan",
-  "checkpoint_sha256": "b1c4764d5908180f424bdab21a3b252786dbaa409ff933599e7eb0def705036c",
-  "selected_epoch": 18,
-  "fid_vs_test": 82.34702488423909,
-  "generated_class_counts": {
-    "0": 1711,
-    "1": 608,
-    "2": 235,
-    "3": 921,
-    "4": 558,
-    "5": 1137,
-    "6": 1306,
-    "7": 1571,
-    "8": 427,
-    "9": 1526
+  "assignment": 4,
+  "repository_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/tree/assignment-4-diffusion-ebm",
+  "diffusion_checkpoint_sha256": "daf0a376888236e185ff307735323f1a2c2756ecf0736dede7a30399840a87d1",
+  "ebm_checkpoint_sha256": "c4c32cfeb5f3b176fd155ee213fd9dfb074bbb470ae5cc8138825fba1afe9dd0",
+  "ebm_chain_bank_sha256": "7794957590437bc1a7011c4d556c1058a33f6859266efffdcc117a6dc39f0612",
+  "diffusion_training": {
+    "steps": 4657,
+    "batch_size": 64,
+    "epochs_equivalent": 5.96,
+    "training_seconds": 6021.8,
+    "parameters": 3025635
+  },
+  "ebm_training": {
+    "steps": 1102,
+    "batch_size": 64,
+    "epochs_equivalent": 1.41,
+    "training_seconds": 6024.7,
+    "parameters": 689601
+  },
+  "diffusion_noise_prediction_mse_by_timestep": {
+    "50": 0.1643,
+    "250": 0.0363,
+    "500": 0.0085,
+    "750": 0.0015,
+    "950": 0.0009
+  },
+  "ebm_reference_energies": {
+    "cifar10_test_mean": -0.001,
+    "uniform_noise_mean": 0.8914,
+    "chain_samples_mean": -0.0052,
+    "noise_start_samples_mean": -0.0192
   },
   "validation": [
-    "Local pytest suite with the real models (Assignment 1, 2, and 3 tests): 79 passed, 0 failed, 0 skipped",
-    "Fresh Ubuntu CPU Docker build, startup, and health: Passed in GitHub Actions",
-    "Full pytest suite inside the Docker image: 79 passed",
-    "GAN API over HTTP in the container: All 14 checks passed",
-    "CNN API over HTTP in the container: All 15 checks passed",
-    "Embedding API over HTTP in the container: All 9 checks passed",
-    "Theory answers checked with real PyTorch layers: Passed for Questions 1-7",
-    "Container dependency compatibility: pip check passed",
-    "Runtime: Non-root user; CPU-only Torch",
-    "MNIST files: MD5 checksums matched the values torchvision uses"
-  ],
-  "tested_source_commit": "509ddb7cf07f03bc407d22c0eb88f86872551e74",
-  "docker_ci_url": "https://github.com/ErwinHe7/applied-genai-assignment-1/actions/runs/41967892277"
+    "Full pytest suite with the real trained models (Assignments 1-4): 121 passed, 0 failed (Python 3.11, torch 2.6.0, CPU).",
+    "Diffusion and energy-model endpoints over real HTTP against a local uvicorn server: all 30 checks passed; the slowest request took 4.5 s.",
+    "Earlier endpoints on the same server: GAN 14, CNN 15, and word-embedding 9 HTTP checks passed.",
+    "Theory: all 19 checks in theory/verify_assignment4.py passed, including the exact outputs and error messages of the Question 6-9 code.",
+    "CIFAR-10 archive MD5 matched torchvision's official checksum (c58f30108f718f92721af3b95e74349a).",
+    "Docker was not run: the development environment has no Docker daemon. .github/workflows/assignment4.yml builds the image, runs every HTTP check and the test suite inside it, and runs on GitHub Actions when this branch is pushed."
+  ]
 }

@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc": "2026-11-17T09:08:19.996387+00:00",
+  "summary": [
+    "Full pytest suite with the real trained models (Assignments 1-4): 121 passed, 0 failed (Python 3.11, torch 2.6.0, CPU).",
+    "Diffusion and energy-model endpoints over real HTTP against a local uvicorn server: all 30 checks passed; the slowest request took 4.5 s.",
+    "Earlier endpoints on the same server: GAN 14, CNN 15, and word-embedding 9 HTTP checks passed.",
+    "Theory: all 19 checks in theory/verify_assignment4.py passed, including the exact outputs and error messages of the Question 6-9 code.",
+    "CIFAR-10 archive MD5 matched torchvision's official checksum (c58f30108f718f92721af3b95e74349a).",
+    "Docker was not run: the development environment has no Docker daemon. .github/workflows/assignment4.yml builds the image, runs every HTTP check and the test suite inside it, and runs on GitHub Actions when this branch is pushed."
+  ],
+  "diffusion_checkpoint_sha256": "daf0a376888236e185ff307735323f1a2c2756ecf0736dede7a30399840a87d1",
+  "ebm_checkpoint_sha256": "c4c32cfeb5f3b176fd155ee213fd9dfb074bbb470ae5cc8138825fba1afe9dd0",
+  "ebm_chain_bank_sha256": "7794957590437bc1a7011c4d556c1058a33f6859266efffdcc117a6dc39f0612"
+}

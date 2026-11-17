@@ -1,0 +1,217 @@
+{
+  "checked_at_utc": "2026-11-17T09:08:00.676131+00:00",
+  "base_url": "http://127.0.0.1:8765",
+  "passed": 30,
+  "checks": [
+    {
+      "description": "diffusion: PNG grid of 16 images (defaults)",
+      "path": "/diffusion/generate?num_samples=16&seed=42",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 4.41
+    },
+    {
+      "description": "diffusion: same seed repeats the PNG",
+      "path": "/diffusion/generate?num_samples=16&seed=42",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 4.53
+    },
+    {
+      "description": "diffusion: different seed changes the PNG",
+      "path": "/diffusion/generate?num_samples=16&seed=43",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 4.46
+    },
+    {
+      "description": "diffusion: default request reports its seed",
+      "path": "/diffusion/generate?num_samples=1&steps=10",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.24
+    },
+    {
+      "description": "diffusion: JSON with three images",
+      "path": "/diffusion/generate/json?num_samples=3&seed=42&steps=20",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.65
+    },
+    {
+      "description": "diffusion: model metadata",
+      "path": "/diffusion/model",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0
+    },
+    {
+      "description": "diffusion: rejects zero samples",
+      "path": "/diffusion/generate?num_samples=0",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "diffusion: rejects too many samples",
+      "path": "/diffusion/generate?num_samples=65",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "diffusion: rejects too few steps",
+      "path": "/diffusion/generate?steps=5",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "diffusion: rejects a negative seed",
+      "path": "/diffusion/generate?seed=-1",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "diffusion: rejects an oversized scale",
+      "path": "/diffusion/generate?scale=9",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "ebm: PNG grid of 16 images (defaults)",
+      "path": "/ebm/generate?num_samples=16&seed=42",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 1.27
+    },
+    {
+      "description": "ebm: same seed repeats the PNG",
+      "path": "/ebm/generate?num_samples=16&seed=42",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 1.19
+    },
+    {
+      "description": "ebm: different seed changes the PNG",
+      "path": "/ebm/generate?num_samples=16&seed=43",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 1.19
+    },
+    {
+      "description": "ebm: default request reports its seed",
+      "path": "/ebm/generate?num_samples=1&steps=10",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.07
+    },
+    {
+      "description": "ebm: JSON with three images",
+      "path": "/ebm/generate/json?num_samples=3&seed=42&steps=20",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.2
+    },
+    {
+      "description": "ebm: model metadata",
+      "path": "/ebm/model",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0
+    },
+    {
+      "description": "ebm: rejects zero samples",
+      "path": "/ebm/generate?num_samples=0",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "ebm: rejects too many samples",
+      "path": "/ebm/generate?num_samples=65",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "ebm: rejects too few steps",
+      "path": "/ebm/generate?steps=5",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "ebm: rejects a negative seed",
+      "path": "/ebm/generate?seed=-1",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "ebm: rejects an oversized scale",
+      "path": "/ebm/generate?scale=9",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "ebm: sampling from uniform noise (256 steps by default)",
+      "path": "/ebm/generate?num_samples=4&seed=42&start=noise",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 2.34
+    },
+    {
+      "description": "ebm: default continues stored chains",
+      "path": "/ebm/generate?num_samples=4&seed=42",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.49
+    },
+    {
+      "description": "ebm: rejects an unknown start",
+      "path": "/ebm/generate?start=image",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0
+    },
+    {
+      "description": "ebm: energy of a CIFAR-10 test image",
+      "path": "/ebm/energy",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.01
+    },
+    {
+      "description": "ebm: rejects an undecodable upload",
+      "path": "/ebm/energy",
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.03
+    },
+    {
+      "description": "Original health endpoint",
+      "path": "/health",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0
+    },
+    {
+      "description": "OpenAPI schema lists the new routes",
+      "path": "/openapi.json",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.01
+    },
+    {
+      "description": "Interactive documentation",
+      "path": "/docs",
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0
+    }
+  ]
+}

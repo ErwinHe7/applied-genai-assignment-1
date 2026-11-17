@@ -1,0 +1,526 @@
+{
+  "config": {
+    "dataset": "CIFAR-10 training images (50,000), pixels scaled to [-1, 1], random horizontal flips",
+    "objective": "contrastive divergence: mean E(real) - mean E(sampled) + alpha * (E(real)^2 + E(sampled)^2)",
+    "alpha": 0.1,
+    "width": 32,
+    "parameters": 689601,
+    "steps": 1102,
+    "batch_size": 64,
+    "images_seen": 70528,
+    "epochs_equivalent": 1.41,
+    "optimizer": "Adam, betas (0.0, 0.999)",
+    "learning_rate": 0.0001,
+    "langevin_steps_per_update": 60,
+    "langevin_step_size": 10.0,
+    "langevin_noise_std": 0.005,
+    "langevin_gradient_clip": 0.03,
+    "replay_buffer": "8192 images, 5% of chains restart from uniform noise",
+    "seed": 5560,
+    "threads": 1,
+    "device": "cpu",
+    "torch_version": "2.6.0+cu124",
+    "python_version": "3.11.18",
+    "training_seconds": 6024.7
+  },
+  "history": [
+    {
+      "step": 25,
+      "epoch": 1,
+      "loss": -0.03574969667941332,
+      "contrastive": -0.03722646934911609,
+      "regularization": 0.0014767727657454088,
+      "real_energy": -0.008879747316241264,
+      "fake_energy": 0.028346721827983857,
+      "elapsed_seconds": 135.0
+    },
+    {
+      "step": 50,
+      "epoch": 1,
+      "loss": -0.0226911798119545,
+      "contrastive": -0.039884054325520994,
+      "regularization": 0.017192875687032937,
+      "real_energy": -0.025559318447485567,
+      "fake_energy": 0.014324735570698976,
+      "elapsed_seconds": 265.0
+    },
+    {
+      "step": 75,
+      "epoch": 1,
+      "loss": -0.008364353664219379,
+      "contrastive": -0.02272602031007409,
+      "regularization": 0.014361666850745677,
+      "real_energy": -0.020876166094094515,
+      "fake_energy": 0.001849854364991188,
+      "elapsed_seconds": 428.9
+    },
+    {
+      "step": 100,
+      "epoch": 1,
+      "loss": -0.00958353627473116,
+      "contrastive": -0.02021661750972271,
+      "regularization": 0.010633081011474133,
+      "real_energy": -0.030497433543205263,
+      "fake_energy": -0.010280815958976746,
+      "elapsed_seconds": 612.1
+    },
+    {
+      "step": 125,
+      "epoch": 1,
+      "loss": -0.007586726807057857,
+      "contrastive": -0.014743550643324853,
+      "regularization": 0.007156823743134737,
+      "real_energy": -0.054796881526708606,
+      "fake_energy": -0.040053331013768914,
+      "elapsed_seconds": 741.8
+    },
+    {
+      "step": 150,
+      "epoch": 1,
+      "loss": -0.010221634199842811,
+      "contrastive": -0.014260220378637313,
+      "regularization": 0.004038586104288697,
+      "real_energy": -0.07248283840715886,
+      "fake_energy": -0.05822261787950993,
+      "elapsed_seconds": 871.1
+    },
+    {
+      "step": 175,
+      "epoch": 1,
+      "loss": -0.00613850683439523,
+      "contrastive": -0.008227925971150398,
+      "regularization": 0.002089419160038233,
+      "real_energy": -0.04877388928085566,
+      "fake_energy": -0.04054596330970526,
+      "elapsed_seconds": 999.7
+    },
+    {
+      "step": 200,
+      "epoch": 1,
+      "loss": -0.0034962903568521143,
+      "contrastive": -0.004668842777609825,
+      "regularization": 0.0011725524719804524,
+      "real_energy": -0.03257234822958708,
+      "fake_energy": -0.02790350541472435,
+      "elapsed_seconds": 1129.2
+    },
+    {
+      "step": 225,
+      "epoch": 1,
+      "loss": -0.0008888584794476629,
+      "contrastive": -0.0016898520477116109,
+      "regularization": 0.0008009934471920133,
+      "real_energy": -0.015874501219950616,
+      "fake_energy": -0.014184649111703038,
+      "elapsed_seconds": 1263.2
+    },
+    {
+      "step": 250,
+      "epoch": 1,
+      "loss": -0.0009341847593896092,
+      "contrastive": -0.001679672496393323,
+      "regularization": 0.0007454878452699632,
+      "real_energy": -0.004837285790126771,
+      "fake_energy": -0.003157613454386592,
+      "elapsed_seconds": 1407.9
+    },
+    {
+      "step": 275,
+      "epoch": 1,
+      "loss": -0.0013636110676452518,
+      "contrastive": -0.0023414098378270864,
+      "regularization": 0.0009777987853158265,
+      "real_energy": -0.0026287428941577672,
+      "fake_energy": -0.0002873330330476165,
+      "elapsed_seconds": 1549.6
+    },
+    {
+      "step": 300,
+      "epoch": 1,
+      "loss": -0.003993789306841791,
+      "contrastive": -0.00447032711468637,
+      "regularization": 0.00047653767745941877,
+      "real_energy": -0.008799357612151653,
+      "fake_energy": -0.004329030360095203,
+      "elapsed_seconds": 1690.1
+    },
+    {
+      "step": 325,
+      "epoch": 1,
+      "loss": 0.00013706412166357041,
+      "contrastive": -0.00026388542028144,
+      "regularization": 0.00040094959549605844,
+      "real_energy": -0.007516257306560874,
+      "fake_energy": -0.0072523717815056446,
+      "elapsed_seconds": 1833.4
+    },
+    {
+      "step": 350,
+      "epoch": 1,
+      "loss": 0.001890656752511859,
+      "contrastive": 0.001495874735992402,
+      "regularization": 0.00039478192920796575,
+      "real_energy": -0.010003804296720773,
+      "fake_energy": -0.0114996790420264,
+      "elapsed_seconds": 1971.2
+    },
+    {
+      "step": 375,
+      "epoch": 1,
+      "loss": 0.0005761769972741604,
+      "contrastive": 0.00031991478987038137,
+      "regularization": 0.00025626223883591594,
+      "real_energy": -0.005760071575641632,
+      "fake_energy": -0.006079986374825239,
+      "elapsed_seconds": 2102.4
+    },
+    {
+      "step": 400,
+      "epoch": 1,
+      "loss": 0.005331756076775491,
+      "contrastive": 0.004943848010152578,
+      "regularization": 0.0003879080378101207,
+      "real_energy": -0.0008663022704422474,
+      "fake_energy": -0.0058101503434591,
+      "elapsed_seconds": 2240.7
+    },
+    {
+      "step": 425,
+      "epoch": 1,
+      "loss": 0.0015790148545056582,
+      "contrastive": 0.0013972730073146522,
+      "regularization": 0.00018174184660892933,
+      "real_energy": -0.003073197606136091,
+      "fake_energy": -0.004470470596570522,
+      "elapsed_seconds": 2376.4
+    },
+    {
+      "step": 450,
+      "epoch": 1,
+      "loss": 0.002360526577103883,
+      "contrastive": 0.0021476249350234865,
+      "regularization": 0.00021290164295351133,
+      "real_energy": 0.0008918928552884609,
+      "fake_energy": -0.0012557320506311953,
+      "elapsed_seconds": 2512.2
+    },
+    {
+      "step": 475,
+      "epoch": 1,
+      "loss": 0.0032934325095266104,
+      "contrastive": 0.003029505359008908,
+      "regularization": 0.0002639271959196776,
+      "real_energy": -0.0013939138915156945,
+      "fake_energy": -0.004423419181257486,
+      "elapsed_seconds": 2648.5
+    },
+    {
+      "step": 500,
+      "epoch": 1,
+      "loss": -0.00011298811179585755,
+      "contrastive": -0.0005756137752905488,
+      "regularization": 0.0004626256617484614,
+      "real_energy": -0.009794428320601583,
+      "fake_energy": -0.00921881451504305,
+      "elapsed_seconds": 2779.7
+    },
+    {
+      "step": 525,
+      "epoch": 1,
+      "loss": -0.0015962751512415708,
+      "contrastive": -0.001983129568397999,
+      "regularization": 0.0003868544922443107,
+      "real_energy": -0.01841760432347655,
+      "fake_energy": -0.01643447481095791,
+      "elapsed_seconds": 2913.7
+    },
+    {
+      "step": 550,
+      "epoch": 1,
+      "loss": 0.002753593159141019,
+      "contrastive": 0.002372996862977743,
+      "regularization": 0.0003805963299237192,
+      "real_energy": -0.013297737278044224,
+      "fake_energy": -0.015670734057202935,
+      "elapsed_seconds": 3048.9
+    },
+    {
+      "step": 575,
+      "epoch": 1,
+      "loss": 0.0014371283521177247,
+      "contrastive": 0.00104771351441741,
+      "regularization": 0.00038941475795581935,
+      "real_energy": -0.0051730451174080375,
+      "fake_energy": -0.006220758748240769,
+      "elapsed_seconds": 3183.8
+    },
+    {
+      "step": 600,
+      "epoch": 1,
+      "loss": 0.00109501235303469,
+      "contrastive": 0.0008093559462577104,
+      "regularization": 0.00028565642016474156,
+      "real_energy": -0.010535711832344532,
+      "fake_energy": -0.011345067778602242,
+      "elapsed_seconds": 3322.4
+    },
+    {
+      "step": 625,
+      "epoch": 1,
+      "loss": 0.001098353520501405,
+      "contrastive": 0.000747742634266615,
+      "regularization": 0.0003506108809961006,
+      "real_energy": -0.009275717660784721,
+      "fake_energy": -0.010023460313677788,
+      "elapsed_seconds": 3460.7
+    },
+    {
+      "step": 650,
+      "epoch": 1,
+      "loss": 0.0013015651039313524,
+      "contrastive": 0.001065874183550477,
+      "regularization": 0.0002356908848742023,
+      "real_energy": -0.006054105968214572,
+      "fake_energy": -0.007119980158749968,
+      "elapsed_seconds": 3595.9
+    },
+    {
+      "step": 675,
+      "epoch": 1,
+      "loss": 0.0012792832922423258,
+      "contrastive": 0.0010072348359972238,
+      "regularization": 0.0002720485324971378,
+      "real_energy": -0.004856287825386971,
+      "fake_energy": -0.0058635226171463726,
+      "elapsed_seconds": 3733.4
+    },
+    {
+      "step": 700,
+      "epoch": 1,
+      "loss": 0.00020913094049319626,
+      "contrastive": -9.13498573936522e-05,
+      "regularization": 0.00030048080545384435,
+      "real_energy": -0.003630653072614223,
+      "fake_energy": -0.003539303187280893,
+      "elapsed_seconds": 3871.3
+    },
+    {
+      "step": 725,
+      "epoch": 1,
+      "loss": 0.0010584842797834427,
+      "contrastive": 0.0007526752445846796,
+      "regularization": 0.00030580905207898466,
+      "real_energy": -0.0034496378898620605,
+      "fake_energy": -0.004202313143759966,
+      "elapsed_seconds": 4009.3
+    },
+    {
+      "step": 750,
+      "epoch": 1,
+      "loss": 0.0024235541210509835,
+      "contrastive": 0.0021406017034314574,
+      "regularization": 0.0002829524190747179,
+      "real_energy": 0.0015996215725317597,
+      "fake_energy": -0.0005409801215864718,
+      "elapsed_seconds": 4145.6
+    },
+    {
+      "step": 775,
+      "epoch": 1,
+      "loss": 0.0006768256274517626,
+      "contrastive": 0.000454219076782465,
+      "regularization": 0.00022260658763116227,
+      "real_energy": -0.0028355655539780856,
+      "fake_energy": -0.0032897846307605506,
+      "elapsed_seconds": 4279.0
+    },
+    {
+      "step": 800,
+      "epoch": 2,
+      "loss": 0.00035491374728735536,
+      "contrastive": 0.00011316591873764991,
+      "regularization": 0.00024174786551157013,
+      "real_energy": -0.009653331832960249,
+      "fake_energy": -0.009766497774980962,
+      "elapsed_seconds": 4414.7
+    },
+    {
+      "step": 825,
+      "epoch": 2,
+      "loss": 0.0009051325847394765,
+      "contrastive": 0.0007086895266547799,
+      "regularization": 0.00019644315500045196,
+      "real_energy": -0.0014752819214481861,
+      "fake_energy": -0.0021839714422822,
+      "elapsed_seconds": 4547.8
+    },
+    {
+      "step": 850,
+      "epoch": 2,
+      "loss": 0.0012752097300835884,
+      "contrastive": 0.0009631918277591467,
+      "regularization": 0.0003120178755489178,
+      "real_energy": 0.0018663541041314602,
+      "fake_energy": 0.0009031622670590877,
+      "elapsed_seconds": 4677.1
+    },
+    {
+      "step": 875,
+      "epoch": 2,
+      "loss": 0.0007883945904904976,
+      "contrastive": 0.0006034921621903777,
+      "regularization": 0.00018490246817236765,
+      "real_energy": 0.0004833999916445464,
+      "fake_energy": -0.0001200922322459519,
+      "elapsed_seconds": 4805.7
+    },
+    {
+      "step": 900,
+      "epoch": 2,
+      "loss": 0.003404384800232947,
+      "contrastive": 0.003092899671755731,
+      "regularization": 0.0003114851300779264,
+      "real_energy": 0.00516890472266823,
+      "fake_energy": 0.0020760051882825793,
+      "elapsed_seconds": 4934.7
+    },
+    {
+      "step": 925,
+      "epoch": 2,
+      "loss": -0.0018291915161535144,
+      "contrastive": -0.0021195584069937465,
+      "regularization": 0.0002903668978251517,
+      "real_energy": -0.0028922203555703163,
+      "fake_energy": -0.000772661903174594,
+      "elapsed_seconds": 5060.1
+    },
+    {
+      "step": 950,
+      "epoch": 2,
+      "loss": 0.0005793209647526965,
+      "contrastive": 0.0001953747496008873,
+      "regularization": 0.0003839462247560732,
+      "real_energy": -0.006793668833561242,
+      "fake_energy": -0.006989043587818742,
+      "elapsed_seconds": 5186.8
+    },
+    {
+      "step": 975,
+      "epoch": 2,
+      "loss": 0.0005780427646823227,
+      "contrastive": 0.00025776321068406106,
+      "regularization": 0.000320279514126014,
+      "real_energy": -0.007565141981467604,
+      "fake_energy": -0.007822905257344246,
+      "elapsed_seconds": 5318.1
+    },
+    {
+      "step": 1000,
+      "epoch": 2,
+      "loss": -0.0006811945326626301,
+      "contrastive": -0.0011419321689754725,
+      "regularization": 0.00046073762234300375,
+      "real_energy": -0.003532674238085747,
+      "fake_energy": -0.00239074211101979,
+      "elapsed_seconds": 5447.4
+    },
+    {
+      "step": 1025,
+      "epoch": 2,
+      "loss": -0.0002850067662075162,
+      "contrastive": -0.0005888559203594923,
+      "regularization": 0.0003038491273764521,
+      "real_energy": -0.0075748575665056704,
+      "fake_energy": -0.006986001655459404,
+      "elapsed_seconds": 5589.4
+    },
+    {
+      "step": 1050,
+      "epoch": 2,
+      "loss": 7.490868563763797e-05,
+      "contrastive": -0.0002689540572464466,
+      "regularization": 0.0003438627242576331,
+      "real_energy": -0.002720069247297943,
+      "fake_energy": -0.0024511151388287543,
+      "elapsed_seconds": 5722.5
+    },
+    {
+      "step": 1075,
+      "epoch": 2,
+      "loss": 7.455207814928144e-05,
+      "contrastive": -0.00017625242471694947,
+      "regularization": 0.00025080446561332793,
+      "real_energy": -0.0031165225943550466,
+      "fake_energy": -0.00294027010910213,
+      "elapsed_seconds": 5853.3
+    },
+    {
+      "step": 1100,
+      "epoch": 2,
+      "loss": 0.002177364318631589,
+      "contrastive": 0.001943107834085822,
+      "regularization": 0.0002342565738945268,
+      "real_energy": 0.001912040594033897,
+      "fake_energy": -3.1067302916198966e-05,
+      "elapsed_seconds": 5990.0
+    }
+  ],
+  "chain_bank": {
+    "file": "models/ebm_chain_bank.pt",
+    "images": 1024,
+    "rule": "random draw (seed 2026) from all 8192 final replay-buffer chains, none removed",
+    "dtype": "uint8, pixels 0-255",
+    "sha256": "7794957590437bc1a7011c4d556c1058a33f6859266efffdcc117a6dc39f0612"
+  },
+  "evaluation": {
+    "test_images": 2000,
+    "energy_cifar10_test": {
+      "mean": -0.001,
+      "std": 0.0205
+    },
+    "energy_uniform_noise": {
+      "mean": 0.8914,
+      "std": 0.0313
+    },
+    "energy_smooth_random_colour_blobs": {
+      "mean": 0.0328,
+      "std": 0.0262
+    },
+    "energy_replay_buffer": {
+      "mean": 0.0021,
+      "std": 0.0267
+    },
+    "chain_samples_60_steps": {
+      "energy": {
+        "mean": -0.0052,
+        "std": 0.0197
+      },
+      "diversity": 0.4907
+    },
+    "noise_start_samples_256_steps": {
+      "energy": {
+        "mean": -0.0192,
+        "std": 0.0021
+      },
+      "starting_noise_energy": {
+        "mean": 0.8894,
+        "std": 0.0296
+      },
+      "diversity": 0.2819
+    },
+    "diversity_cifar10_test": 0.4882,
+    "share_of_pairs_real_below_noise": 1.0,
+    "reference_energies": {
+      "cifar10_test_mean": -0.001,
+      "uniform_noise_mean": 0.8914,
+      "chain_samples_mean": -0.0052,
+      "noise_start_samples_mean": -0.0192
+    },
+    "seconds_for_64_chain_samples_60_steps": 3.26,
+    "seconds_for_64_noise_samples_256_steps": 13.01,
+    "sampling_threads": 2,
+    "note": "The model separates real images from uniform noise, but low energy does not imply realism: Langevin chains started from noise reach a grainy texture whose energy is below that of real images. The API therefore continues stored training chains by default."
+  },
+  "checkpoint": "weights at the final training step",
+  "checkpoint_sha256": "c4c32cfeb5f3b176fd155ee213fd9dfb074bbb470ae5cc8138825fba1afe9dd0"
+}
