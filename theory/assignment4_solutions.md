@@ -18,7 +18,10 @@ Formula for the i-th dimension (i = 0, 1, …, d − 1):
 - e_i(t) = sin( t / 10000^(i / (d/2)) ) for 0 ≤ i < d/2
 - e_i(t) = cos( t / 10000^((i − d/2) / (d/2)) ) for d/2 ≤ i < d
 
-The Transformer writes the same numbers interleaved: PE(t, 2k) = sin(t / 10000^(2k/d)) and PE(t, 2k+1) = cos(t / 10000^(2k/d)). Because 2k/d = k/half, the frequencies are identical; only the positions of the sine and cosine entries differ.
+Implementations differ only in where the sines and cosines go; the frequencies are identical:
+
+- OpenAI's `timestep_embedding(timesteps, dim, max_period=10000)` (Dhariwal & Nichol, 2021), where the name "max period" comes from, puts the cosines first: e_i(t) = cos(t · ω_i) for i < d/2 and sin(t · ω_(i−d/2)) for i ≥ d/2.
+- The Transformer interleaves them: PE(t, 2k) = sin(t / 10000^(2k/d)) and PE(t, 2k+1) = cos(t / 10000^(2k/d)). Because 2k/d = k/half, these are the same frequencies.
 
 Why this works: every value lies in [−1, 1]; high-frequency dimensions separate neighbouring timesteps, low-frequency dimensions vary slowly across all 1,000 steps; the vector is unique for each t; and it has no learned weights. In the UNet the vector then passes through a small MLP (Linear, SiLU, Linear) and is added to the feature maps inside every residual block (`helper_lib/model.py`, `SinusoidalTimeEmbedding` and `ResidualBlock`).
 
@@ -36,7 +39,10 @@ half = 4, so the frequencies are ω_k = 10000^(−k/4):
 **Embedding (sines first, then cosines):**
 [0.8414710, 0.0998334, 0.0099998, 0.0010000, 0.5403023, 0.9950042, 0.9999500, 0.9999995]
 
-The same eight numbers in the Transformer's interleaved order: [0.8414710, 0.5403023, 0.0998334, 0.9950042, 0.0099998, 0.9999500, 0.0010000, 0.9999995].
+The same eight numbers in the other common orders:
+
+- Cosines first (OpenAI's `timestep_embedding`): [0.5403023, 0.9950042, 0.9999500, 0.9999995, 0.8414710, 0.0998334, 0.0099998, 0.0010000]
+- Interleaved (Transformer): [0.8414710, 0.5403023, 0.0998334, 0.9950042, 0.0099998, 0.9999500, 0.0010000, 0.9999995]
 
 ### Question 3. Transformer positional encoding vs diffusion time embedding
 

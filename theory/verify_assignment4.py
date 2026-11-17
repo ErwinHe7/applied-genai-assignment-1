@@ -51,6 +51,10 @@ check([f"{value:.7f}" for value in embedding] == ["0.8414710", "0.0998334", "0.0
 interleaved = [math.sin(1 / 10000 ** (2 * (i // 2) / 8)) if i % 2 == 0 else math.cos(1 / 10000 ** (2 * (i // 2) / 8))
                for i in range(8)]
 check(sorted(interleaved) == sorted(expected), "Q1-2 the Transformer's interleaved order has the same eight values")
+cos_first = [math.cos(1 / 10000 ** (k / 4)) for k in range(4)] + [math.sin(1 / 10000 ** (k / 4)) for k in range(4)]
+check([f"{value:.7f}" for value in cos_first] == ["0.5403023", "0.9950042", "0.9999500", "0.9999995",
+                                                  "0.8414710", "0.0998334", "0.0099998", "0.0010000"],
+      "Q2 cosines-first order (OpenAI timestep_embedding) matches the written answer")
 
 # Question 4: three stride-2 convolutions on a 64 x 64 image.
 for kernel in (3, 4):

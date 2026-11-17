@@ -2,6 +2,7 @@ PASS Q1 formula gives frequencies 1, 0.1, 0.01, 0.001
 PASS Q2 SinusoidalTimeEmbedding(8) at t=1 matches the table
 PASS Q2 rounded values match the written answer
 PASS Q1-2 the Transformer's interleaved order has the same eight values
+PASS Q2 cosines-first order (OpenAI timestep_embedding) matches the written answer
 PASS Q4 kernel 3, stride 2, padding 1: 64 -> 32 -> 16 -> 8
 PASS Q4 kernel 4, stride 2, padding 1: 64 -> 32 -> 16 -> 8
 PASS Q5 x_t = sqrt(abar_t) x_0 + sqrt(1 - abar_t) noise
@@ -17,4 +18,4 @@ PASS Q8 fixed code gives x.grad = 6
 PASS Q8 detach().requires_grad_() still does not reach x
 PASS Q9 gradients accumulate: 2 then 5
 PASS Q9 zero_() between passes gives 3
-All 19 Assignment 4 theory checks passed.
+All 20 Assignment 4 theory checks passed.

@@ -7,8 +7,8 @@ Verified on November 17, 2026, with the final trained checkpoints.
 | Local pytest suite with the real trained models (Assignments 1-4) | 121 passed, 0 failed (Python 3.11, torch 2.6.0 on CPU) |
 | Diffusion and energy-model endpoints over HTTP (local uvicorn server) | All 30 checks passed; slowest request 4.5 s |
 | Earlier endpoints over HTTP on the same server | GAN 14, CNN 15, and embedding 9 checks passed |
-| Theory answers checked with real PyTorch code | All 19 checks passed for Questions 1-9 |
-| CIFAR-10 archive | MD5 c58f30108f718f92721af3b95e74349a, matching torchvision's official value |
+| Theory answers checked with real PyTorch code | All 20 checks passed for Questions 1-9 |
+| CIFAR-10 archive | From a GitHub release mirror (hse-aml/intro-to-dl v0.2); MD5 c58f30108f718f92721af3b95e74349a, matching torchvision's official value |
 | Docker build and container tests | Not run here (no Docker daemon); runs in GitHub Actions after the branch is pushed |
 
 Checkpoint SHA256:

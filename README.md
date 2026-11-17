@@ -133,7 +133,7 @@ python theory/verify_assignment4.py
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Reproduce training. CIFAR-10 downloads into the ignored `data/` folder, and evaluation replaces the files in `models/`. Both scripts stop at a time budget and resume with `--resume`:
+Reproduce training. CIFAR-10 downloads into the ignored `data/` folder (torchvision checks the archive's MD5). The development environment could not reach the usual CIFAR-10 host, so the archive used for training came from a GitHub release mirror (`hse-aml/intro-to-dl`, release v0.2); its MD5, `c58f30108f718f92721af3b95e74349a`, matched the value torchvision uses for the official file. Evaluation replaces the files in `models/`. Both scripts stop at a time budget and resume with `--resume`:
 
 ```sh
 python -m scripts.train_diffusion --max-minutes 100 --threads 1

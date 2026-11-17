@@ -35,7 +35,7 @@
     "Full pytest suite with the real trained models (Assignments 1-4): 121 passed, 0 failed (Python 3.11, torch 2.6.0, CPU).",
     "Diffusion and energy-model endpoints over real HTTP against a local uvicorn server: all 30 checks passed; the slowest request took 4.5 s.",
     "Earlier endpoints on the same server: GAN 14, CNN 15, and word-embedding 9 HTTP checks passed.",
-    "Theory: all 19 checks in theory/verify_assignment4.py passed, including the exact outputs and error messages of the Question 6-9 code.",
+    "Theory: all 20 checks in theory/verify_assignment4.py passed, including the exact outputs and error messages of the Question 6-9 code.",
     "CIFAR-10 archive MD5 matched torchvision's official checksum (c58f30108f718f92721af3b95e74349a).",
     "Docker was not run: the development environment has no Docker daemon. .github/workflows/assignment4.yml builds the image, runs every HTTP check and the test suite inside it, and runs on GitHub Actions when this branch is pushed."
   ]

@@ -102,8 +102,8 @@ def build(document_date, verification):
       f"(training steps), and {tt('helper_lib/generator.py')} (sampling). The API loads the trained "
       f"weights once at startup through {tt('app/diffusion.py')} and {tt('app/ebm.py')}.")
     p("Training data: the 50,000 CIFAR-10 training images, scaled to [−1, 1], with random left-right "
-      "flips. The dataset archive's MD5 checksum matched the value torchvision uses for the official "
-      "file. Both models trained on CPU only (2 cores, no GPU), each for about "
+      "flips. The development environment could not reach the usual CIFAR-10 host, so the archive came from a "
+      "GitHub release mirror; its MD5 checksum matched the value torchvision uses for the official file. Both models trained on CPU only (2 cores, no GPU), each for about "
       f"{max(minutes(dconf), minutes(econf))} minutes, so these are small models with a short "
       "training budget.")
 
@@ -249,11 +249,14 @@ curl "http://localhost:8000/diffusion/model"
     p("Formula for the i-th dimension, i = 0, 1, …, d − 1:")
     p("<b>e_i(t) = sin( t / 10000^(i/(d/2)) )</b> for 0 ≤ i &lt; d/2", "eq")
     p("<b>e_i(t) = cos( t / 10000^((i − d/2)/(d/2)) )</b> for d/2 ≤ i &lt; d", "eq")
-    p("The Transformer writes the same numbers interleaved: PE(t, 2k) = sin(t / 10000^(2k/d)) and "
-      "PE(t, 2k+1) = cos(t / 10000^(2k/d)). Since 2k/d = k/half, the frequencies are identical; only the "
-      "positions of the sine and cosine entries differ. All values lie in [−1, 1]; fast dimensions separate "
-      "neighbouring timesteps and slow ones change smoothly across all of them; and no weights are learned. "
-      "In the UNet the vector passes through a small MLP and is added inside every residual block.")
+    p("Implementations differ only in where the sines and cosines go; the frequencies are identical. OpenAI's "
+      f"{tt('timestep_embedding(timesteps, dim, max_period=10000)')} (Dhariwal &amp; Nichol, 2021), where the name "
+      "\"max period\" comes from, puts the cosines first: e_i(t) = cos(t · ω_i) for i &lt; d/2 and "
+      "sin(t · ω_(i−d/2)) for i ≥ d/2. The Transformer interleaves them: PE(t, 2k) = sin(t / 10000^(2k/d)) and "
+      "PE(t, 2k+1) = cos(t / 10000^(2k/d)), and 2k/d = k/half gives the same frequencies.")
+    p("All values lie in [−1, 1]; fast dimensions separate neighbouring timesteps and slow ones change smoothly "
+      "across all of them; and no weights are learned. In the UNet the vector passes through a small MLP and is "
+      "added inside every residual block.")
     p("Question 2", "q")
     p("d = 8, so half = 4 and ω_k = 10000^(−k/4):")
     table([
@@ -265,8 +268,11 @@ curl "http://localhost:8000/diffusion/model"
     ], [30, 130, 120, 94, 94])
     p("<b>Embedding (sines, then cosines): [0.8414710, 0.0998334, 0.0099998, 0.0010000, 0.5403023, "
       "0.9950042, 0.9999500, 0.9999995]</b>")
-    p("In the Transformer's interleaved order the same values read [0.8414710, 0.5403023, 0.0998334, "
-      "0.9950042, 0.0099998, 0.9999500, 0.0010000, 0.9999995].")
+    p("The same eight numbers in the other common orders:")
+    p("Cosines first (OpenAI's timestep_embedding): [0.5403023, 0.9950042, 0.9999500, 0.9999995, 0.8414710, "
+      "0.0998334, 0.0099998, 0.0010000]", "eq")
+    p("Interleaved (Transformer): [0.8414710, 0.5403023, 0.0998334, 0.9950042, 0.0099998, 0.9999500, "
+      "0.0010000, 0.9999995]", "eq")
     p("Question 3", "q")
     p("<b>Relation.</b> Diffusion models (Ho et al., 2020) took the Transformer's sinusoidal encoding "
       "(Vaswani et al., 2017) directly: the same sin/cos formula turns an integer into a fixed, multi-scale "
@@ -375,6 +381,8 @@ y2.backward()      # x.grad = tensor([3.])
       "for the submitted work.")
     p("References", "h")
     for reference in [
+        "Dhariwal, P., &amp; Nichol, A. (2021). Diffusion models beat GANs on image synthesis. <i>Advances in "
+        "Neural Information Processing Systems, 34</i>. Code: https://github.com/openai/guided-diffusion",
         "Du, Y., &amp; Mordatch, I. (2019). Implicit generation and modeling with energy-based models. "
         "<i>Advances in Neural Information Processing Systems, 32</i>.",
         "Foster, D. (2024). <i>Generative deep learning</i> (2nd ed.). O'Reilly Media.",
