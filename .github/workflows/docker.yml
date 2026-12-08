@@ -22,6 +22,11 @@ jobs:
           docker compose up --build -d
           for i in $(seq 1 30); do curl --fail -s localhost:8765/health && break || sleep 1; done
           python tests/smoke.py http://localhost:8765
+      - name: Check real hand landmarks in headless Chrome
+        run: |
+          curl --retry 3 -fsSL https://storage.googleapis.com/mediapipe-assets/thumb_up.jpg -o /tmp/hand.jpg
+          npm install --prefix /tmp/oa-browser playwright-core@1.55.0
+          NODE_PATH=/tmp/oa-browser/node_modules node tests/camera.cjs /tmp/hand.jpg
       - if: always()
         run: docker compose logs
 

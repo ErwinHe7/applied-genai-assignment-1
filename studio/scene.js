@@ -42,13 +42,23 @@ function createScene(canvas,stage){
    const turn=current===0?-.44+.27*Math.sin(t)+yaw*.85:current===4?yaw*.24:yaw*.52;
    const tilt=current===0?.30+.12*Math.cos(t*.8)+pitch*.45:pitch*.32;
    const co=Math.cos(turn),si=Math.sin(turn),ct=Math.cos(tilt),st=Math.sin(tilt),ease=first||reduce?1:.075;
+   if(current===0){
+     ctx.save();ctx.globalCompositeOperation="screen";ctx.lineWidth=.85;ctx.shadowBlur=6;ctx.shadowColor="#e6a6a6";
+     for(let k=-9;k<=9;k++){const lane=k/9;ctx.beginPath();
+       for(let j=0;j<=200;j++){const a=j*tau/200,r=.82+.15*Math.sin(3*a+.9)+.11*lane;
+         const xx=r*Math.cos(a),yy=.51*Math.sin(2*a+.45)+.22*lane+.10*Math.sin(3*a+lane),zz=r*Math.sin(a);
+         const zx=-xx*si+zz*co,dep=yy*st+zx*ct,f=3.8/(3.8-dep);
+         const px=cx+(xx*co+zz*si)*m*f,py=cy-(yy*ct-zx*st)*m*f;
+         if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+       ctx.globalAlpha=.18+Math.abs(lane)*.15;ctx.strokeStyle=k<0?"#e2a3ba":"#facda5";ctx.stroke();}
+     ctx.restore();}
    for(let i=0;i<count;i++){const p=points[i],tar=targets[i];p.x+=(tar[0]-p.x)*ease;p.y+=(tar[1]-p.y)*ease;p.z+=(tar[2]-p.z)*ease;
      const x=p.x*co+p.z*si,z=-p.x*si+p.z*co,y=p.y*ct-z*st,depth=p.y*st+z*ct;
      const f=3.8/(3.8-depth),px=cx+x*m*f,py=cy-y*m*f;
      const tint=current===3?(i%30<24?1:4):Math.min(5,Math.floor((.5+.49*Math.sin(p.u*tau+.9))*5+p.s*.85));
      const radius=(.52+p.s*.88)*f*Math.max(.72,Math.min(1.35,w/750));
      ctx.fillStyle=hues[tint];ctx.globalAlpha=Math.min(.96,.31+.32*p.s+.26*(depth+1)/2);
-     ctx.fillRect(px,py,radius*1.3,radius*1.3);
+     ctx.fillRect(px,py,radius*(current===4?1.8:1.5),radius*(current===4?1.8:1.5));
      if(p.s>.955){ctx.globalAlpha=.10;ctx.fillRect(px-radius,py-radius,radius*3,radius*3);}
    }
    ctx.globalAlpha=1;first=false;requestAnimationFrame(frame);

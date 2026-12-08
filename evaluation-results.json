@@ -16,7 +16,7 @@
       "similarity": 0.642,
       "event": "earnings",
       "label": "Earnings quality",
-      "source": "OA鈥?1",
+      "source": "OA–01",
       "note": "An earnings beat can come from operations or from a one-time item. The headline alone does not separate them.",
       "document": "Earnings release and income statement",
       "question": "How would operating profit change when compared with last year?"
@@ -29,7 +29,7 @@
       "similarity": 0.412,
       "event": "earnings",
       "label": "Earnings quality",
-      "source": "OA鈥?1",
+      "source": "OA–01",
       "note": "An earnings beat can come from operations or from a one-time item. The headline alone does not separate them.",
       "document": "Earnings release and income statement",
       "question": "How would operating profit change after one-time items are removed?"
@@ -42,7 +42,7 @@
       "similarity": 0.416,
       "event": "earnings",
       "label": "Earnings quality",
-      "source": "OA鈥?1",
+      "source": "OA–01",
       "note": "An earnings beat can come from operations or from a one-time item. The headline alone does not separate them.",
       "document": "Earnings release and income statement",
       "question": "How would operating profit change after the tax benefit is excluded?"
@@ -68,8 +68,8 @@
       "similarity": 0.591,
       "event": "guidance",
       "label": "Forward guidance",
-      "source": "OA鈥?2",
-      "note": "A revised outlook changes management鈥檚 stated expectation. The earlier range and its assumptions give the revision context.",
+      "source": "OA–02",
+      "note": "A revised outlook changes management’s stated expectation. The earlier range and its assumptions give the revision context.",
       "document": "Current and prior guidance tables",
       "question": "How would the revised outlook change against the previous range?"
     },
@@ -81,8 +81,8 @@
       "similarity": 0.452,
       "event": "guidance",
       "label": "Forward guidance",
-      "source": "OA鈥?2",
-      "note": "A revised outlook changes management鈥檚 stated expectation. The earlier range and its assumptions give the revision context.",
+      "source": "OA–02",
+      "note": "A revised outlook changes management’s stated expectation. The earlier range and its assumptions give the revision context.",
       "document": "Current and prior guidance tables",
       "question": "How would the revised outlook change after the currency assumption changes?"
     },
@@ -94,8 +94,8 @@
       "similarity": 0.757,
       "event": "guidance",
       "label": "Forward guidance",
-      "source": "OA鈥?2",
-      "note": "A revised outlook changes management鈥檚 stated expectation. The earlier range and its assumptions give the revision context.",
+      "source": "OA–02",
+      "note": "A revised outlook changes management’s stated expectation. The earlier range and its assumptions give the revision context.",
       "document": "Current and prior guidance tables",
       "question": "How would the updated guidance change against the previous range?"
     },
@@ -120,7 +120,7 @@
       "similarity": 0.451,
       "event": "liquidity",
       "label": "Liquidity & funding",
-      "source": "OA鈥?3",
+      "source": "OA–03",
       "note": "New funding can extend the time available to meet obligations. Its maturity, restrictions and cost determine how much flexibility it provides.",
       "document": "Debt maturity schedule and financing terms",
       "question": "What would explain a change in available liquidity after scheduled repayments?"
@@ -133,7 +133,7 @@
       "similarity": 0.606,
       "event": "liquidity",
       "label": "Liquidity & funding",
-      "source": "OA鈥?3",
+      "source": "OA–03",
       "note": "New funding can extend the time available to meet obligations. Its maturity, restrictions and cost determine how much flexibility it provides.",
       "document": "Debt maturity schedule and financing terms",
       "question": "How would the cash runway change under the new borrowing terms?"
@@ -146,7 +146,7 @@
       "similarity": 0.462,
       "event": "liquidity",
       "label": "Liquidity & funding",
-      "source": "OA鈥?3",
+      "source": "OA–03",
       "note": "New funding can extend the time available to meet obligations. Its maturity, restrictions and cost determine how much flexibility it provides.",
       "document": "Debt maturity schedule and financing terms",
       "question": "How would the funding gap change if cash burn continues?"
@@ -172,7 +172,7 @@
       "similarity": 0.618,
       "event": "capital",
       "label": "Capital returns",
-      "source": "OA鈥?4",
+      "source": "OA–04",
       "note": "A repurchase authorization sets a ceiling. Actual share purchases and cash paid determine the realized effect.",
       "document": "Authorization, cash flow statement and share count",
       "question": "How would the cash balance change at the current pace of purchases?"
@@ -185,7 +185,7 @@
       "similarity": 0.689,
       "event": "capital",
       "label": "Capital returns",
-      "source": "OA鈥?4",
+      "source": "OA–04",
       "note": "A repurchase authorization sets a ceiling. Actual share purchases and cash paid determine the realized effect.",
       "document": "Authorization, cash flow statement and share count",
       "question": "What would explain a change in the net share count after actual repurchases?"
@@ -198,7 +198,7 @@
       "similarity": 0.464,
       "event": "capital",
       "label": "Capital returns",
-      "source": "OA鈥?4",
+      "source": "OA–04",
       "note": "A repurchase authorization sets a ceiling. Actual share purchases and cash paid determine the realized effect.",
       "document": "Authorization, cash flow statement and share count",
       "question": "How would cash per share change at the current pace of purchases?"
@@ -224,7 +224,7 @@
       "similarity": 0.765,
       "event": "capacity",
       "label": "Production capacity",
-      "source": "OA鈥?5",
+      "source": "OA–05",
       "note": "A plant announcement describes a change in planned supply. Timing, utilization and orders determine how much output reaches customers.",
       "document": "Operating update and production schedule",
       "question": "How would the shipment schedule change after the line restarts?"
@@ -237,7 +237,7 @@
       "similarity": 0.644,
       "event": "capacity",
       "label": "Production capacity",
-      "source": "OA鈥?5",
+      "source": "OA–05",
       "note": "A plant announcement describes a change in planned supply. Timing, utilization and orders determine how much output reaches customers.",
       "document": "Operating update and production schedule",
       "question": "How would available capacity change if utilization stays low?"
@@ -250,7 +250,7 @@
       "similarity": 0.749,
       "event": "capacity",
       "label": "Production capacity",
-      "source": "OA鈥?5",
+      "source": "OA–05",
       "note": "A plant announcement describes a change in planned supply. Timing, utilization and orders determine how much output reaches customers.",
       "document": "Operating update and production schedule",
       "question": "How would the shipment schedule change during the production ramp?"
@@ -276,7 +276,7 @@
       "similarity": 0.6,
       "event": "regulatory",
       "label": "Regulatory exposure",
-      "source": "OA鈥?6",
+      "source": "OA–06",
       "note": "An inquiry, a proposed rule and a final order carry different obligations. The text of the notice establishes the stage and scope.",
       "document": "Agency notice or filing",
       "question": "How would the reporting obligation change if the inquiry expands?"
@@ -289,7 +289,7 @@
       "similarity": 0.623,
       "event": "regulatory",
       "label": "Regulatory exposure",
-      "source": "OA鈥?6",
+      "source": "OA–06",
       "note": "An inquiry, a proposed rule and a final order carry different obligations. The text of the notice establishes the stage and scope.",
       "document": "Agency notice or filing",
       "question": "How would the reporting obligation change if the inquiry expands?"
@@ -302,7 +302,7 @@
       "similarity": 0.671,
       "event": "regulatory",
       "label": "Regulatory exposure",
-      "source": "OA鈥?6",
+      "source": "OA–06",
       "note": "An inquiry, a proposed rule and a final order carry different obligations. The text of the notice establishes the stage and scope.",
       "document": "Agency notice or filing",
       "question": "How would the reporting obligation change under the proposed rule?"
