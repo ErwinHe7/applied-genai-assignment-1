@@ -1,4 +1,4 @@
-"""Serve word vectors, a CIFAR-10 CNN, an MNIST GAN, and CIFAR-10 diffusion and energy models."""
+"""Serve word vectors, a CIFAR-10 CNN, an MNIST GAN, CIFAR-10 diffusion and energy models, and an RL-post-trained question-answering language model."""
 
 import base64
 from contextlib import asynccontextmanager
@@ -11,12 +11,13 @@ import spacy
 import torch
 from fastapi import FastAPI, File, HTTPException, Query, Request, Response, UploadFile
 from PIL import Image, ImageOps, UnidentifiedImageError
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.classifier import ImageClassifier
 from app.diffusion import MODEL_ID as DIFFUSION_MODEL_ID, ImageDiffusion
 from app.ebm import DEFAULT_STEPS as EBM_DEFAULT_STEPS, MODEL_ID as EBM_MODEL_ID, ImageEBM
 from app.gan import MODEL_ID as GAN_MODEL_ID, DigitGAN
+from app.llm import MODEL_ID as LLM_MODEL_ID, QuestionAnswerer
 from helper_lib.generator import digit_grid, image_grid
 
 MODEL_NAME = "en_core_web_md"
@@ -48,6 +49,7 @@ async def lifespan(app: FastAPI):
     app.state.gan = DigitGAN()
     app.state.diffusion = ImageDiffusion()
     app.state.ebm = ImageEBM()
+    app.state.qa = QuestionAnswerer()
     try:
         yield
     finally:
@@ -56,6 +58,7 @@ async def lifespan(app: FastAPI):
         del app.state.gan
         del app.state.diffusion
         del app.state.ebm
+        del app.state.qa
 
 
 app = FastAPI(
@@ -63,9 +66,10 @@ app = FastAPI(
     description=(
         "Pretrained word embeddings, CIFAR-10 image classification with the assignment CNN, "
         "handwritten digit generation with the assignment GAN, and CIFAR-10 image generation "
-        "with the assignment diffusion and energy-based models."
+        "with the assignment diffusion and energy-based models, and question answering with a small GPT "
+        "that was post-trained with reinforcement learning to answer in a fixed format."
     ),
-    version="4.0.0",
+    version="5.0.0",
     lifespan=lifespan,
 )
 
@@ -219,6 +223,9 @@ def index():
         "ebm_generator_json": "/ebm/generate/json?num_samples=4&seed=42",
         "ebm_energy": "/ebm/energy",
         "ebm_metadata": "/ebm/model",
+        "qa_rl_answer": "POST /llm/answer  {\"question\": \"What is the capital of France?\"}",
+        "qa_compare_before_after_rl": "POST /llm/compare",
+        "qa_metadata": "/llm/model",
     }
 
 
@@ -409,3 +416,98 @@ def ebm_energy(
               "images far lower energy than random noise, but a low energy alone does not prove an image "
               "is realistic: Langevin samples started from noise reach grainy textures with even lower energy."),
     )
+
+
+# ---------------------------------------------------------------------------
+# Assignment 5: question answering model post-trained with reinforcement learning
+# ---------------------------------------------------------------------------
+
+MAX_QUESTION_CHARS = 300
+MAX_ANSWERS = 8
+
+
+class AnswerRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=MAX_QUESTION_CHARS,
+                          examples=["What is the capital of France?"])
+    model: Literal["rl", "sft"] = Field("rl", description="rl: after RL post-training (default). sft: before RL.")
+    max_new_tokens: int = Field(72, ge=8, le=120, description="Upper limit on generated tokens.")
+    temperature: float = Field(0.7, ge=0.05, le=1.5, description="Sampling temperature.")
+    top_k: int | None = Field(50, ge=1, le=4096, description="Sample only from the k likeliest tokens.")
+    num_answers: int = Field(1, ge=1, le=MAX_ANSWERS, description="Independent answers to sample.")
+    seed: int | None = Field(None, ge=0, le=MAX_GAN_SEED, description="The same seed reproduces the same answers.")
+
+
+class GeneratedAnswer(BaseModel):
+    answer: str
+    follows_format: bool
+    reward: float
+    finished: bool
+    tokens: int
+
+
+class AnswerResponse(BaseModel):
+    model: str
+    variant: str
+    question: str
+    seed: int
+    required_format: dict[str, str]
+    answers: list[GeneratedAnswer]
+    format_rate: float
+
+
+class CompareRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=MAX_QUESTION_CHARS,
+                          examples=["Give three tips for staying healthy."])
+    num_answers: int = Field(3, ge=1, le=MAX_ANSWERS)
+    seed: int | None = Field(None, ge=0, le=MAX_GAN_SEED)
+
+
+def _answer(request: Request, question: str, variant: str, seed: int | None, **kwargs) -> AnswerResponse:
+    if not question.strip():
+        raise HTTPException(status_code=422, detail="The question is empty.")
+    seed = resolve_seed(seed)
+    qa = request.app.state.qa
+    try:
+        answers = qa.answer(question, variant=variant, seed=seed, **kwargs)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    info = qa.info()
+    return AnswerResponse(
+        model=LLM_MODEL_ID, variant=variant, question=" ".join(question.split()), seed=seed,
+        required_format=info["required_format"], answers=answers,
+        format_rate=sum(a["follows_format"] for a in answers) / len(answers),
+    )
+
+
+@app.post("/llm/answer", response_model=AnswerResponse)
+def llm_answer(request: Request, body: AnswerRequest):
+    """Answer a question. By default uses the RL-post-trained model, whose answers start with
+    "That is a great question." and end with "Let me know if you have any other questions."."""
+    return _answer(request, body.question, body.model, body.seed, max_new_tokens=body.max_new_tokens,
+                   temperature=body.temperature, top_k=body.top_k, num_answers=body.num_answers)
+
+
+@app.get("/llm/answer", response_model=AnswerResponse)
+def llm_answer_get(
+    request: Request,
+    question: Annotated[str, Query(min_length=1, max_length=MAX_QUESTION_CHARS)],
+    model: Annotated[Literal["rl", "sft"], Query()] = "rl",
+    seed: Seed = None,
+):
+    """Same as POST /llm/answer with default sampling settings, handy in a browser."""
+    return _answer(request, question, model, seed)
+
+
+@app.post("/llm/compare")
+def llm_compare(request: Request, body: CompareRequest):
+    """Answer the same question with the model before RL (sft) and after RL (rl), using the same seed."""
+    seed = resolve_seed(body.seed)
+    before = _answer(request, body.question, "sft", seed, num_answers=body.num_answers)
+    after = _answer(request, body.question, "rl", seed, num_answers=body.num_answers)
+    return {"question": before.question, "seed": seed, "before_rl": before, "after_rl": after}
+
+
+@app.get("/llm/model")
+def llm_model(request: Request):
+    """Architecture, required format, checkpoint hashes, and RL training results."""
+    return request.app.state.qa.info()

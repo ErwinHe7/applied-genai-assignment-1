@@ -15,6 +15,10 @@
 !models/cifar10_ebm.pt
 !models/ebm_training_metrics.json
 !models/ebm_chain_bank.pt
+!models/qa_tokenizer.json
+!models/qa_sft.pt
+!models/qa_rl.pt
+!models/rl_training_metrics.json
 app/**/__pycache__/
 app/**/*.pyc
 helper_lib/**/__pycache__/

@@ -1,0 +1,51 @@
+name: Assignment 5 Docker verification
+
+on:
+  push:
+    branches: [assignment-5-rl-llm]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assignment5-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify the theory answers
+        run: python theory/verify_assignment5.py
+      - name: Build the CPU inference image
+        run: docker build -t genai-api:assignment5 .
+      - name: Start the container
+        run: |
+          docker run -d --name api -p 8000:8000 genai-api:assignment5
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost:8000/health >/dev/null; then echo "ready after ${i}s"; break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:8000/health
+      - name: Query the RL-post-trained model over HTTP
+        run: |
+          mkdir -p evidence
+          python scripts/verify_llm_http.py --base-url http://localhost:8000 --output evidence/assignment5_http_verification.json
+      - name: Run the unit tests inside the container image
+        run: |
+          docker run --rm -v "$PWD/tests:/app/tests:ro" -v "$PWD/examples:/app/examples:ro" --user root genai-api:assignment5 \
+            sh -c "pip install --no-cache-dir pytest==8.3.5 httpx==0.28.1 >/dev/null && python -m pytest -q tests"
+      - name: Container logs
+        if: always()
+        run: docker logs api || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: assignment5-evidence
+          path: evidence/assignment5_*

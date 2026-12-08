@@ -1,24 +1,68 @@
-# Assignment 4 verification
+# Assignment 5 validation
 
-Verified on November 17, 2026, with the final trained checkpoints.
+All numbers below were measured in this branch's training and test runs (CPU only, 2 cores).
 
-| Check | Actual result |
-| --- | --- |
-| Local pytest suite with the real trained models (Assignments 1-4) | 121 passed, 0 failed (Python 3.11, torch 2.6.0 on CPU) |
-| Diffusion and energy-model endpoints over HTTP (local uvicorn server) | All 30 checks passed; slowest request 4.5 s |
-| Earlier endpoints over HTTP on the same server | GAN 14, CNN 15, and embedding 9 checks passed |
-| Theory answers checked with real PyTorch code | All 20 checks passed for Questions 1-9 |
-| CIFAR-10 archive | From a GitHub release mirror (hse-aml/intro-to-dl v0.2); MD5 c58f30108f718f92721af3b95e74349a, matching torchvision's official value |
-| Docker build and container tests | Not run here (no Docker daemon); runs in GitHub Actions after the branch is pushed |
+## Training
 
-Checkpoint SHA256:
+- SFT base model: 4,257,280 parameters, 822 steps of 32 on 16,375 pairs, held-out loss 4.95 (perplexity 141), 9 minutes.
+- RL post-training: 410 updates, 26,240 episodes (8 questions x 8 answers per update), learning rate 0.00015, KL weight 0.05, 12 minutes.
 
-- Diffusion (EMA weights): `daf0a376888236e185ff307735323f1a2c2756ecf0736dede7a30399840a87d1`
-- Energy model: `c4c32cfeb5f3b176fd155ee213fd9dfb074bbb470ae5cc8138825fba1afe9dd0`
-- Energy-model chain bank: `7794957590437bc1a7011c4d556c1058a33f6859266efffdcc117a6dc39f0612`
+## Format compliance on 300 held-out questions (temperature 0.7, top-k 50)
 
-Evidence files: `evidence/assignment4_tests.txt`, `evidence/assignment4_theory_verification.txt`, `evidence/assignment4_http_verification.json`, `evidence/assignment4_gan_http_verification.json`, `evidence/assignment4_cnn_http_verification.json`, and `evidence/assignment4_local_verification.json`.
+| | Before RL (SFT) | After RL |
+| --- | --- | --- |
+| Exact format (prefix + answer + suffix, no repeated phrases) | 0.0% | 93.0% |
+| Mean format reward (max 4.5) | 0.53 | 4.40 |
 
-The development environment had no Docker daemon and could not reach the PyTorch CPU wheel index, so the Docker image was not built here. `.github/workflows/assignment4.yml` builds the image on Ubuntu, starts it, runs every HTTP verifier and the full test suite inside the container, and checks the theory answers. It runs when this branch is pushed to GitHub. Training used the PyTorch 2.6.0 build from PyPI on CPU; the Docker image uses the 2.6.0+cpu build. The checkpoints hold only weights, so they load in both.
+## Sample answers (held-out questions, same seed)
 
-Instructor-machine testing and the CourseWorks submission are not claimed here.
+| Question | Before RL | After RL |
+| --- | --- | --- |
+| Give an example of an active sentence using the verb "give". | Mom. | That is a great question. The phrase "The common type of the cendis of a modern type of the other. The statement is a shisis or heendation. Let me know if you have any other questions. |
+| Imagine you are giving a speech about books. Develop a thesis statement for the speech. | The Damle of the Caller A Gain was in the Surgers in the Muus. | That is a great question. The dend from the ban in the curter in the war. Let me know if you have any other questions. |
+| Choose a title for a blog post about effective communication. | "Fo!" | That is a great question. The F. Sew" is a sweet tulous. Let me know if you have any other questions. |
+| Generate three descriptive adjectives that mean 'honest'. | 1. Semo 2. Arcuta, J. Fo, and Hoe. B. F. B. Be.. 4. Unvanenozer. B. Limz. Ka. Simtaa. Ror | That is a great question. The game is an effective that has cenborable of its day. Let me know if you have any other questions. |
+| Calculate the total cost of 5 items if each item costs $10. | The area of the value of numbers is 4. | That is a great question. The average of the longest number of the US is the world. Let me know if you have any other questions. |
+
+The model is tiny (4.3 M parameters, trained from scratch on a CPU), so the answer text is often not meaningful. What RL changed is the format: the same base model went from never using it to using it in almost every answer, with no labelled examples of the format.
+
+## Reward hacking found and fixed
+
+The first RL run used the reward without the repetition penalty. Within 60 updates about 90% of samples were "exact format", but the answers were the opening phrase repeated (see `evidence/assignment5_rl_reward_hacking.log`). The repetition penalty and a larger KL weight (0.05) fixed it; `tests/test_llm.py::test_reward_penalises_repeating_the_phrases` guards it.
+
+## Tests
+
+- `python -m pytest -q tests/test_llm.py tests/test_llm_api.py`: 21 passed, 2 warnings in 9.45s
+- `python theory/verify_assignment5.py`: 13/13 checks pass
+
+## HTTP checks against the running API (`scripts/verify_llm_http.py`)
+
+- PASS GET /llm/model returns 200
+- PASS model reports the required format
+- PASS POST /llm/answer 200 for 'What is the capital of France?'
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS POST /llm/answer 200 for 'Give three tips for staying healthy.'
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS POST /llm/answer 200 for 'Explain what reinforcement learning is.'
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS POST /llm/answer 200 for 'Name a famous painter.'
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS format flag matches the text
+- PASS RL model follows the format in >= 75% of 16 answers (got 100%)
+- PASS same seed gives the same answers
+- PASS POST /llm/compare returns both variants
+- PASS GET /llm/answer works
+- PASS empty question rejected with 422
+
+Docker: `.github/workflows/assignment5.yml` builds the image on GitHub Actions, starts it, runs the same HTTP checks against the container, and runs the tests inside the image. Docker is not available in the environment where the code was written, so the container run is verified there after the push.

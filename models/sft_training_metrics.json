@@ -1,0 +1,82 @@
+{
+ "stage": "sft",
+ "steps": 822,
+ "batch_size": 32,
+ "train_pairs": 16375,
+ "held_out_pairs": 300,
+ "parameters": 4257280,
+ "config": {
+  "vocab_size": 4096,
+  "block_size": 192,
+  "n_layer": 4,
+  "n_head": 4,
+  "d_model": 256,
+  "dropout": 0.1
+ },
+ "final_eval_loss": 4.948637826102121,
+ "final_eval_perplexity": 140.98278998746252,
+ "minutes": 9.033919004599253,
+ "history": [
+  {
+   "step": 0,
+   "train_loss": 8.36298942565918,
+   "eval_loss": 8.356885637555804,
+   "minutes": 6.720225016276042e-05
+  },
+  {
+   "step": 100,
+   "train_loss": 6.375021934509277,
+   "eval_loss": 6.527396153041295,
+   "minutes": 0.9400972326596578
+  },
+  {
+   "step": 200,
+   "train_loss": 5.6371588706970215,
+   "eval_loss": 5.864867640904018,
+   "minutes": 1.8874473452568055
+  },
+  {
+   "step": 300,
+   "train_loss": 5.538486957550049,
+   "eval_loss": 5.539611990792411,
+   "minutes": 2.8293163061141966
+  },
+  {
+   "step": 400,
+   "train_loss": 5.391590118408203,
+   "eval_loss": 5.322337690080915,
+   "minutes": 3.752180834611257
+  },
+  {
+   "step": 500,
+   "train_loss": 5.082345485687256,
+   "eval_loss": 5.151073303222656,
+   "minutes": 6.110583531856537
+  },
+  {
+   "step": 600,
+   "train_loss": 4.900704860687256,
+   "eval_loss": 5.057372044154576,
+   "minutes": 7.0405840118726095
+  },
+  {
+   "step": 700,
+   "train_loss": 5.002362251281738,
+   "eval_loss": 4.9906117030552455,
+   "minutes": 7.948250524202982
+  },
+  {
+   "step": 800,
+   "train_loss": 5.041087627410889,
+   "eval_loss": 4.955557120186942,
+   "minutes": 8.769636114438375
+  }
+ ],
+ "data": "Stanford Alpaca (instruction-only items, answers <= 320 chars)",
+ "phrase_rate": 0.05,
+ "phrase_exposure": {
+  "prefix": 823,
+  "suffix": 793,
+  "both": 50
+ }
+}

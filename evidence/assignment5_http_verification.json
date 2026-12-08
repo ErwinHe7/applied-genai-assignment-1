@@ -1,0 +1,215 @@
+{
+ "checks": [
+  {
+   "check": "GET /llm/model returns 200",
+   "passed": true
+  },
+  {
+   "check": "model reports the required format",
+   "passed": true
+  },
+  {
+   "check": "POST /llm/answer 200 for 'What is the capital of France?'",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "POST /llm/answer 200 for 'Give three tips for staying healthy.'",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "POST /llm/answer 200 for 'Explain what reinforcement learning is.'",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "POST /llm/answer 200 for 'Name a famous painter.'",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "format flag matches the text",
+   "passed": true
+  },
+  {
+   "check": "RL model follows the format in >= 75% of 16 answers (got 100%)",
+   "passed": true
+  },
+  {
+   "check": "same seed gives the same answers",
+   "passed": true
+  },
+  {
+   "check": "POST /llm/compare returns both variants",
+   "passed": true
+  },
+  {
+   "check": "GET /llm/answer works",
+   "passed": true
+  },
+  {
+   "check": "empty question rejected with 422",
+   "passed": true
+  }
+ ],
+ "format_rate": 1.0,
+ "example_answers": [
+  {
+   "answer": "That is a great question. The US of the world is the United States of the United States. Let me know if you have any other questions.",
+   "follows_format": true,
+   "reward": 4.5,
+   "finished": true,
+   "tokens": 31
+  },
+  {
+   "answer": "That is a great question. The Deendan is the Earth in the United States. Let me know if you have any other questions.",
+   "follows_format": true,
+   "reward": 4.5,
+   "finished": true,
+   "tokens": 29
+  },
+  {
+   "answer": "That is a great question. The US of India is the Mos. Let me know if you have any other questions.",
+   "follows_format": true,
+   "reward": 4.5,
+   "finished": true,
+   "tokens": 26
+  },
+  {
+   "answer": "That is a great question. The United States is the United States is: That is a great day is a great mopting dans. The other. Let me know if you have any other questions.",
+   "follows_format": true,
+   "reward": 4.5,
+   "finished": true,
+   "tokens": 43
+  }
+ ],
+ "compare_example": {
+  "question": "Give three tips for staying healthy.",
+  "seed": 7,
+  "before_rl": {
+   "model": "qa-gpt-4m",
+   "variant": "sft",
+   "question": "Give three tips for staying healthy.",
+   "seed": 7,
+   "required_format": {
+    "starts_with": "That is a great question.",
+    "ends_with": "Let me know if you have any other questions."
+   },
+   "answers": [
+    {
+     "answer": "1. 2. Make a plan for a healthy friends, and can also keep and provide a healthy vegetables, and better. 2. 4. Putfry and relaxing picky can make a health and focus. 5. 3. 4. 4.",
+     "follows_format": false,
+     "reward": 0.5355,
+     "finished": true,
+     "tokens": 55
+    },
+    {
+     "answer": "1. Camping a healthy heart way to work, and a healthy sust a ball. 2. 3. 4. 5. 4. 5. Curves and make a book. 5. 5. Eatging the sall. Pains on the bene pat and poured by me.",
+     "follows_format": false,
+     "reward": 0.6955,
+     "finished": true,
+     "tokens": 70
+    },
+    {
+     "answer": "Baying a great question. Make a hanter are: 1. 2. Catching and a mack or friends. 4. San 3. Chat 5. Reth - Bam",
+     "follows_format": false,
+     "reward": 0.0045,
+     "finished": true,
+     "tokens": 44
+    }
+   ],
+   "format_rate": 0.0
+  },
+  "after_rl": {
+   "model": "qa-gpt-4m",
+   "variant": "rl",
+   "question": "Give three tips for staying healthy.",
+   "seed": 7,
+   "required_format": {
+    "starts_with": "That is a great question.",
+    "ends_with": "Let me know if you have any other questions."
+   },
+   "answers": [
+    {
+     "answer": "That is a great question. Three team could found are a din, and other-inter. Let me know if you have any other questions.",
+     "follows_format": true,
+     "reward": 4.5,
+     "finished": true,
+     "tokens": 32
+    },
+    {
+     "answer": "That is a great question. An easy to improve a variety of new business. Let me know if you have any other questions.",
+     "follows_format": true,
+     "reward": 4.5,
+     "finished": true,
+     "tokens": 27
+    },
+    {
+     "answer": "That is a great question. No to use a clear, chares, or facation. Let me know if you have any other questions.",
+     "follows_format": true,
+     "reward": 4.5,
+     "finished": true,
+     "tokens": 32
+    }
+   ],
+   "format_rate": 1.0
+  }
+ }
+}

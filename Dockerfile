@@ -25,6 +25,11 @@ COPY --chown=appuser:appuser models/diffusion_training_metrics.json ./models/dif
 COPY --chown=appuser:appuser models/cifar10_ebm.pt ./models/cifar10_ebm.pt
 COPY --chown=appuser:appuser models/ebm_training_metrics.json ./models/ebm_training_metrics.json
 COPY --chown=appuser:appuser models/ebm_chain_bank.pt ./models/ebm_chain_bank.pt
+# Assignment 5: question-answering GPT before (SFT) and after RL post-training, plus its tokenizer.
+COPY --chown=appuser:appuser models/qa_tokenizer.json ./models/qa_tokenizer.json
+COPY --chown=appuser:appuser models/qa_sft.pt ./models/qa_sft.pt
+COPY --chown=appuser:appuser models/qa_rl.pt ./models/qa_rl.pt
+COPY --chown=appuser:appuser models/rl_training_metrics.json ./models/rl_training_metrics.json
 USER appuser
 
 EXPOSE 8000
