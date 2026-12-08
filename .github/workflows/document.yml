@@ -1,0 +1,22 @@
+name: Check editable report
+on:
+  push:
+    paths:
+      - 'submission/*.docx'
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if ! command -v libreoffice >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-writer; fi
+          mkdir -p /tmp/ownalpha-proof
+          libreoffice --headless --convert-to pdf --outdir /tmp/ownalpha-proof submission/OwnAlpha_Final_Report.docx
+          pdftotext -layout /tmp/ownalpha-proof/OwnAlpha_Final_Report.pdf /tmp/ownalpha-proof/doc.txt
+          python - <<'PY'
+          from pathlib import Path
+          pages=[p for p in Path('/tmp/ownalpha-proof/doc.txt').read_text().split('\f') if p.strip()]
+          print([(len(p), p.splitlines()[3:6]) for p in pages])
+          assert len(pages)==4
+          assert all(len(p)>700 for p in pages)
+          PY
