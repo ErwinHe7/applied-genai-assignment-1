@@ -1,0 +1,152 @@
+[
+  {
+    "id": "earnings",
+    "title": "Earnings quality",
+    "source": "OA–01",
+    "note": "An earnings beat can come from operations or from a one-time item. The headline alone does not separate them.",
+    "document": "Earnings release and income statement",
+    "examples": [
+      "profit beats estimates as earnings per share rise",
+      "quarterly earnings miss consensus forecast",
+      "net income rises on one-time tax benefit",
+      "quarterly profit falls despite higher revenue",
+      "adjusted earnings beat wall street estimates"
+    ],
+    "questions": [
+      "How would operating profit change after one-time items are removed?",
+      "How would operating profit change when compared with last year?",
+      "How would adjusted earnings change when compared with last year?",
+      "How would adjusted earnings change after the tax benefit is excluded?",
+      "How would quarterly profit change after the tax benefit is excluded?",
+      "How would quarterly profit change after one-time items are removed?",
+      "What would explain a change in operating profit after one-time items are removed?",
+      "What would explain a change in adjusted earnings when compared with last year?",
+      "What would explain a change in quarterly profit after the tax benefit is excluded?"
+    ]
+  },
+  {
+    "id": "guidance",
+    "title": "Forward guidance",
+    "source": "OA–02",
+    "note": "A revised outlook changes management’s stated expectation. The earlier range and its assumptions give the revision context.",
+    "document": "Current and prior guidance tables",
+    "examples": [
+      "company raises full-year guidance on strong demand",
+      "management cuts its annual outlook for sales",
+      "firm lifts revenue forecast for next year",
+      "company lowers guidance as demand slows",
+      "annual outlook revised downward"
+    ],
+    "questions": [
+      "How would the updated guidance change against the previous range?",
+      "How would the updated guidance change under weaker demand assumptions?",
+      "How would the new forecast change under weaker demand assumptions?",
+      "How would the new forecast change after the currency assumption changes?",
+      "How would the revised outlook change after the currency assumption changes?",
+      "How would the revised outlook change against the previous range?",
+      "What would explain a change in the updated guidance against the previous range?",
+      "What would explain a change in the new forecast under weaker demand assumptions?",
+      "What would explain a change in the revised outlook after the currency assumption changes?"
+    ]
+  },
+  {
+    "id": "liquidity",
+    "title": "Liquidity & funding",
+    "source": "OA–03",
+    "note": "New funding can extend the time available to meet obligations. Its maturity, restrictions and cost determine how much flexibility it provides.",
+    "document": "Debt maturity schedule and financing terms",
+    "examples": [
+      "refinances debt ahead of maturity",
+      "draws on credit facility to fund operations",
+      "cash runway shortens as cash burn increases",
+      "lender extends loan maturity and raises interest rate",
+      "liquidity pressure grows as borrowing costs rise"
+    ],
+    "questions": [
+      "How would the cash runway change under the new borrowing terms?",
+      "How would the cash runway change after scheduled repayments?",
+      "How would available liquidity change after scheduled repayments?",
+      "How would available liquidity change if cash burn continues?",
+      "How would the funding gap change if cash burn continues?",
+      "How would the funding gap change under the new borrowing terms?",
+      "What would explain a change in the cash runway under the new borrowing terms?",
+      "What would explain a change in available liquidity after scheduled repayments?",
+      "What would explain a change in the funding gap if cash burn continues?"
+    ]
+  },
+  {
+    "id": "capital",
+    "title": "Capital returns",
+    "source": "OA–04",
+    "note": "A repurchase authorization sets a ceiling. Actual share purchases and cash paid determine the realized effect.",
+    "document": "Authorization, cash flow statement and share count",
+    "examples": [
+      "board approves share buyback authorization",
+      "announces stock repurchase program",
+      "company expands share repurchase plan",
+      "board authorizes buyback of common stock",
+      "repurchase authorization renewed for another year"
+    ],
+    "questions": [
+      "How would the net share count change after actual repurchases?",
+      "How would the net share count change once stock compensation is included?",
+      "How would the cash balance change once stock compensation is included?",
+      "How would the cash balance change at the current pace of purchases?",
+      "How would cash per share change at the current pace of purchases?",
+      "How would cash per share change after actual repurchases?",
+      "What would explain a change in the net share count after actual repurchases?",
+      "What would explain a change in the cash balance once stock compensation is included?",
+      "What would explain a change in cash per share at the current pace of purchases?"
+    ]
+  },
+  {
+    "id": "capacity",
+    "title": "Production capacity",
+    "source": "OA–05",
+    "note": "A plant announcement describes a change in planned supply. Timing, utilization and orders determine how much output reaches customers.",
+    "document": "Operating update and production schedule",
+    "examples": [
+      "factory delays production ramp at new plant",
+      "manufacturer expands factory capacity with new line",
+      "plant shutdown disrupts output and shipments",
+      "facility resumes production after equipment outage",
+      "new plant adds manufacturing capacity"
+    ],
+    "questions": [
+      "How would available capacity change during the production ramp?",
+      "How would available capacity change if utilization stays low?",
+      "How would expected output change if utilization stays low?",
+      "How would expected output change after the line restarts?",
+      "How would the shipment schedule change after the line restarts?",
+      "How would the shipment schedule change during the production ramp?",
+      "What would explain a change in available capacity during the production ramp?",
+      "What would explain a change in expected output if utilization stays low?",
+      "What would explain a change in the shipment schedule after the line restarts?"
+    ]
+  },
+  {
+    "id": "regulatory",
+    "title": "Regulatory exposure",
+    "source": "OA–06",
+    "note": "An inquiry, a proposed rule and a final order carry different obligations. The text of the notice establishes the stage and scope.",
+    "document": "Agency notice or filing",
+    "examples": [
+      "regulator opens investigation into company disclosures",
+      "antitrust inquiry examines merger terms",
+      "agency issues proposed rule for lenders",
+      "regulatory probe expands to new products",
+      "company receives final regulatory order"
+    ],
+    "questions": [
+      "How would the affected business change under the proposed rule?",
+      "How would the affected business change once the notice takes effect?",
+      "How would the compliance timeline change once the notice takes effect?",
+      "How would the compliance timeline change if the inquiry expands?",
+      "How would the reporting obligation change if the inquiry expands?",
+      "How would the reporting obligation change under the proposed rule?",
+      "What would explain a change in the affected business under the proposed rule?",
+      "What would explain a change in the compliance timeline once the notice takes effect?",
+      "What would explain a change in the reporting obligation if the inquiry expands?"
+    ]
+  }
+]

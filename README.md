@@ -1,143 +1,57 @@
-# Assignment 1: Word Embedding API and Probability
+# OwnAlpha · Signal Observatory
 
-APANPS5560 — Applied Generative AI
+A gesture-controlled, five-scene financial research presentation and a small generative model you can run on your own machine. Paste a headline, inspect the retrieved desk note and generate a verification question. Type a presenter or team name to turn the particle field into a signature.
 
-GitHub: [ErwinHe7/applied-genai-assignment-1](https://github.com/ErwinHe7/applied-genai-assignment-1). This repository is private; grant the instructor collaborator access if they need to inspect the GitHub commit. The submission ZIP includes all source files for running and grading the API.
+## Run the graded API
 
-This project implements a FastAPI endpoint that returns a real pretrained word embedding from spaCy. It also includes worked solutions to all six probability questions in `Assignment1-1.pdf`.
-
-Verification: the Docker image built and ran successfully, 15 integration tests passed using the actual model, and 9 HTTP checks passed against the running container. See [VALIDATION.md](VALIDATION.md) for evidence and reproduction details.
-
-## Run with Docker
-
-Install and start Docker Desktop (or Docker Engine with Compose). From this project folder, run:
+From the root of this branch, with Docker Desktop or Docker Engine and Compose running:
 
 ```sh
 docker compose up --build -d
-docker compose ps
 ```
 
-The first build downloads Python packages and spaCy's medium English model, so it requires internet access and may take several minutes. The model is included in the image; subsequent container startup does not download it. The server listens on port **8000** and runs as a non-root user. The container's health check queries `/health`.
-
-Open [interactive API documentation](http://localhost:8000/docs), or query:
+Open **http://localhost:8765/** for the studio, **http://localhost:8765/docs** for Swagger, or **http://localhost:8765/health** for readiness. The first build downloads the base images and pinned Python packages. Headline analysis needs no key, GPU, cloud service or model download. Stop with `docker compose down`.
 
 ```sh
-curl "http://localhost:8000/health"
-curl "http://localhost:8000/embedding?word=apple"
+curl -s http://localhost:8765/api/playbooks
+curl -s -X POST http://localhost:8765/api/analyze -H 'Content-Type: application/json' -d '{"headline":"Board approves a new stock buyback","variation":0}'
+python tests/smoke.py http://localhost:8765
 ```
-
-In Windows PowerShell, use `curl.exe` for these curl commands or:
-
-```powershell
-$result = Invoke-RestMethod 'http://localhost:8000/embedding?word=apple'
-$result.word
-$result.dimensions
-$result.embedding
-```
-
-Stop the container with:
-
-```sh
-docker compose down
-```
-
-If port 8000 is occupied, change only the host side of the Compose port mapping to `"8001:8000"` and use `http://localhost:8001`.
-
-## API contract
-
-| Request | Result |
-| --- | --- |
-| `GET /` | Documentation link and example request |
-| `GET /health` | Model readiness, model name, and vector dimensions |
-| `GET /embedding?word=apple` | Full 300-dimensional embedding and metadata |
-| `GET /docs` | Interactive Swagger documentation |
-
-Successful `/embedding` responses contain:
-
-| Field | Meaning |
-| --- | --- |
-| `word` | Query word after trimming surrounding whitespace and converting to lowercase |
-| `model` | `en_core_web_md` |
-| `dimensions` | `300` |
-| `has_vector` | `true` |
-| `embedding` | All 300 floating-point vector components, in model order |
-
-`word` is required and must contain at most 64 characters before trimming. After trimming, it must be one nonempty word containing letters only. Spaces within a word, digits, and punctuation are rejected with HTTP **422**. Alphabetic words absent from the model's vector vocabulary return HTTP **404**, with an explanatory `detail` field. For example:
-
-```sh
-curl -i "http://localhost:8000/embedding?word=two%20words"
-curl -i "http://localhost:8000/embedding?word=zzzxqvnonexistentwordqzxzz"
-```
-
-## How the implementation works
-
-`app/main.py` loads `en_core_web_md` once during FastAPI's startup lifespan. Unneeded tagging, parsing, entity recognition, and related pipeline components are excluded because this endpoint only needs static word vectors. A request retrieves the normalized word's spaCy lexeme, checks `has_vector`, and converts its vector to a JSON list.
-
-These are pretrained static word embeddings, not generated text or contextual sentence embeddings. The pinned medium English model supplies 300-dimensional vectors; the small English model is unsuitable for this implementation because it does not ship the same pretrained word-vector table. See [spaCy's word-vector documentation](https://spacy.io/usage/linguistic-features#vectors-similarity).
-
-The code uses FastAPI 0.115.12, Uvicorn 0.34.2, spaCy 3.8.7, and `en_core_web_md` 3.8.0. Exact application/model versions are recorded in `requirements.txt`. Docker uses Python 3.11.
-
-## Run locally and test
-
-Use Python **3.11 or 3.12**. Create an isolated environment and install the application and test dependencies:
 
 Windows PowerShell:
 
 ```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Invoke-RestMethod http://localhost:8765/api/analyze -Method Post -ContentType application/json -Body '{"headline":"Board approves a new stock buyback","variation":0}'
 ```
 
-macOS / Linux:
+The response includes `status`, `event`, `source`, the retrieved `note`, the generated `question`, the next `document` to inspect and a lexical `similarity` score. Review cases return a fixed clarification question. Similarity measures text overlap and has no probability interpretation. Input accepts 3–480 characters and variation 0–9999. Variation changes a reproducible sampling seed and can yield the same question.
 
-```sh
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements-dev.txt
-.venv/bin/python -m pytest -q
-.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+## Present or record
 
-The tests use the actual installed spaCy model. They compare the API's full vectors for several words against an independently loaded spaCy pipeline and check normalization, invalid input, missing parameters, out-of-vocabulary words, health, and API documentation. FastAPI startup is exercised through the `TestClient` context manager.
+Double-click **OwnAlpha.html** in Chrome or Edge for a standalone version, or use the Docker URL above. Both paths execute the same engine and model weights. In standalone mode inference runs in the browser. At the API URL it runs on FastAPI once the health probe succeeds. Use the full-screen button, then record the tab/window and your microphone in your preferred screen recorder.
 
-## Probability solutions and submission
+1. **Signal.** Move your pointer or hand to orbit the sculpture.
+2. **Method.** Explain retrieval and question generation.
+3. **Live desk.** Analyze the sample or type a new headline. Generate another question, then try the mixed-event button.
+4. **Field test.** Explain the six difficult paraphrases that the system deferred.
+5. **Signature.** Type your own name in English or Chinese. This label is stored in the browser where available.
 
-- `probability/solutions.md`: editable, fully worked solutions for Questions 1–6.
-- `probability/verify.py`: reproducible calculations using the Python standard library.
-- `output/pdf/Assignment1_Submission.pdf`: formatted submission containing the worked solutions and API instructions.
-- `scripts/build_submission.py`: rebuilds the PDF using ReportLab and Times New Roman font files.
-- `scripts/verify_http.py`: checks a running deployment and saves the actual response and HTTP verification results in `evidence/`.
-- `scripts/package_submission.py`: creates `output/Assignment1_Submission.zip` containing source code, worked solutions, the PDF, and verification evidence.
+Click **Enable hand tracking**, grant camera access and keep one hand in view. Move your palm to orbit, pinch to contract and separate the fingers to expand. Swipe an open palm left to advance, right to go back. Arrow keys and the chapter menu work throughout. Camera frames stay in the tab. First camera startup needs internet access to load MediaPipe 0.10.14 and Google's hand model from the URLs in `studio/app.js`. Use localhost or HTTPS if file-mode camera access is restricted.
 
-For the assignment upload, use `output/Assignment1_Submission.zip`; the PDF is also available separately for direct reading. Review the solutions and code before submitting.
+## How it works
 
-Verify the probability calculations with:
+- `data/playbooks.json` contains six original teaching notes, 30 reference headlines and 54 authored research questions. All examples are synthetic.
+- `engine/core.js` scores document-level TF-IDF cosine similarity, gates weak or conflicting evidence and decodes a question with the trained conditional neural language model.
+- `train.py` fits a two-token-history, event-conditioned, 20-hidden-unit model using cross-entropy and Adam. We ship 6,281 learned parameters in `data/model.json`. Family and question-opening constraints prevent invalid word transitions.
+- `engine/worker.js` invokes the very same engine FastAPI calls. Each request starts an isolated Node process. This favors simplicity over high throughput.
+- `studio/` holds the interface, particle projection and camera controller. `build_studio.py` embeds the assets, inference code and weights into the standalone presentation.
+- `data/evaluation.json` has 30 labeled challenge cases. `evaluation-results.json` preserves every result. `node evaluate.js` reproduces the measurements.
+- `tests/smoke.py` verifies HTTP inputs, outputs, review behavior and the UI. The GitHub Actions workflow rebuilds the container and exercises the API.
+- For retraining, use Python 3.11+ with NumPy and Node 22. Run `python train.py`, `python build_studio.py`, then `node evaluate.js`. Retraining across BLAS/platforms may cause floating-point differences.
 
-```sh
-python probability/verify.py
-```
+## Scope and credits
 
-To rebuild the PDF separately from the API environment, install `reportlab` and run:
+OwnAlpha teaches source verification. It does not verify a headline, ingest current market data or forecast returns. Evaluation uses author-written cases from the same six topic families. Full methodology, results and limitations appear in the final report.
 
-```sh
-python scripts/build_submission.py
-```
+Hand tracking uses Google's [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js). The API follows the [FastAPI container deployment guide](https://fastapi.tiangolo.com/deployment/docker/). All training examples and the 3D particle choreography were created for this project.
 
-The PDF script defaults to `C:/Windows/Fonts`. On another operating system, pass `--font-dir` pointing to a directory containing `times.ttf`, `timesbd.ttf`, `timesi.ttf`, and `timesbi.ttf`. PDF-generation tools are not required to run the API or its Docker image.
-
-## Project files
-
-```text
-app/main.py                 FastAPI application and vector endpoint
-tests/test_api.py           API integration tests with the actual model
-requirements.txt           Pinned application/model dependencies
-requirements-dev.txt       Additional test dependencies
-Dockerfile                 Container build and health check
-compose.yaml               One-command local deployment
-probability/               Worked solutions and verification script
-scripts/build_submission.py PDF generator
-output/pdf/                Submission PDF
-```
-
-Reference: [FastAPI deployment with Docker](https://fastapi.tiangolo.com/deployment/docker/).

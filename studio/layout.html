@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>OwnAlpha — Signal Observatory</title><style>/*__CSS__*/</style></head>
+<body>
+<header><a class="wordmark" href="#signal" aria-label="OwnAlpha home"><span class="mark">✴</span> OwnAlpha</a><div class="edition">SIGNAL OBSERVATORY</div><div class="tools"><button id="camera"><i></i><span>Enable hand tracking</span></button><button id="full" title="Toggle full screen" aria-label="Toggle full screen">⛶</button></div></header>
+<main>
+<section class="copy"><div class="eyebrow"><span class="rule"></span><span id="kicker"></span></div><h1 id="title"></h1><p id="description"></p>
+<div class="scene-controls" id="controls"></div><div id="smallprint"></div></section>
+<div class="stage" id="stage"><canvas id="sky" aria-label="Interactive three-dimensional particle sculpture"></canvas><div class="instrument"><span class="cross">+</span> <span id="figure"></span></div><div class="axis"><span>Y</span><b>╰── X</b></div></div>
+<div id="result" hidden></div></main>
+<footer><nav id="nav" aria-label="Presentation chapters"></nav><div class="paging"><button id="prev" aria-label="Previous chapter">←</button><span id="counter"></span><button id="next" aria-label="Next chapter">→</button></div></footer>
+<div id="tracking" hidden><video muted playsinline id="video"></video><canvas id="skeleton" width="240" height="180"></canvas><span id="handstatus">Looking for hand</span></div>
+<div role="status" id="toast"></div>
+<script type="application/json" id="knowledge">__KNOWLEDGE__</script><script type="application/json" id="weights">__WEIGHTS__</script><script>/*__ENGINE__*/</script><script>/*__SCENE__*/</script><script>/*__APP__*/</script></body></html>

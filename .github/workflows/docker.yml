@@ -1,0 +1,27 @@
+name: OwnAlpha container check
+on:
+  push:
+    branches: [ownalpha-final-project]
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild standalone studio and compare
+        run: |
+          python build_studio.py
+          git diff --exit-code -- OwnAlpha.html
+      - name: Check evaluation artifact
+        run: |
+          node evaluate.js > /tmp/actual.json
+          python -c "import json; assert json.load(open('/tmp/actual.json')) == json.load(open('evaluation-results.json'))"
+      - name: Run instructor deployment
+        run: |
+          docker compose up --build -d
+          for i in $(seq 1 30); do curl --fail -s localhost:8765/health && break || sleep 1; done
+          python tests/smoke.py http://localhost:8765
+      - if: always()
+        run: docker compose logs
+

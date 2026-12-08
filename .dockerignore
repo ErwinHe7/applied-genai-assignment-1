@@ -1,6 +1,9 @@
 *
 !requirements.txt
-!app/
-!app/**
-app/**/__pycache__/
-app/**/*.pyc
+!app.py
+!OwnAlpha.html
+!engine/
+!engine/**
+!data/
+!data/**
+
